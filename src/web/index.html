@@ -42,6 +42,11 @@
     .status { display: inline-flex; align-items: center; gap: 8px; padding: 10px 13px; border: 1px solid var(--line); background: rgba(255, 253, 248, .75); color: var(--muted); font: 700 12px Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; }
     .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
     .scan-panel { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; padding: 26px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    .config-panel { margin-bottom: 18px; padding: 22px 26px; background: #e9f0eb; border: 1px solid #cbdad2; }
+    .config-grid { display: grid; grid-template-columns: 1fr 1fr 220px auto; gap: 14px; align-items: end; }
+    .config-note { margin: 0 0 15px; color: var(--teal-dark); font: 13px/1.45 Arial, sans-serif; }
+    .secondary-button { background: var(--teal); }
+    .secondary-button:hover { background: var(--teal-dark); }
     label { display: block; margin-bottom: 10px; color: var(--muted); font: 700 12px Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; }
     input { width: 100%; padding: 16px 17px; border: 1px solid #bfcac6; background: #fff; color: var(--ink); font: 16px Arial, sans-serif; outline: none; }
     input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8, 127, 120, .13); }
@@ -84,7 +89,7 @@
       .shell { width: min(100% - 26px, 1180px); padding-top: 26px; }
       .masthead, .results-header { display: block; }
       .status { margin-top: 24px; }
-      .scan-panel, .overview { grid-template-columns: 1fr; }
+      .scan-panel, .overview, .config-grid { grid-template-columns: 1fr; }
       button { width: 100%; }
       .stats { grid-template-columns: 1fr 1fr; }
       .scanned-url { margin-top: 8px; }
@@ -103,13 +108,29 @@
       <div class="status">Local analysis</div>
     </header>
 
+    <section class="config-panel">
+      <form id="config-form">
+        <label>Indexing connection</label>
+        <p class="config-note">These values stay in server memory for this session. The OpenAI key is used only to create embeddings, and is never saved or displayed.</p>
+        <div class="config-grid">
+          <div><label for="openai-key">OpenAI API key</label><input id="openai-key" type="password" placeholder="sk-..." autocomplete="off"></div>
+          <div><label for="database-url">PostgreSQL URL</label><input id="database-url" type="password" placeholder="postgresql://user:pass@localhost/governance" autocomplete="off"></div>
+          <div><label for="embedding-model">Embedding model</label><input id="embedding-model" value="text-embedding-3-small" autocomplete="off"></div>
+          <button class="secondary-button" type="submit" id="configure-button">Configure indexing</button>
+        </div>
+      </form>
+    </section>
+
     <form class="scan-panel" id="scan-form">
       <div>
         <label for="repository-url">GitHub repository URL</label>
         <input id="repository-url" name="repository_url" type="url" required placeholder="https://github.com/owner/repository" autocomplete="url">
         <p class="hint">Public repositories work immediately. Private repositories require Git credentials configured for Git.</p>
       </div>
-      <button id="scan-button" type="submit">Scan repository</button>
+      <div style="display:grid; gap:8px">
+        <button id="scan-button" type="submit">Scan repository</button>
+        <button id="index-button" class="secondary-button" type="button">Scan + index findings</button>
+      </div>
     </form>
     <div class="error" id="error-message" role="alert"></div>
 
@@ -135,8 +156,11 @@
 
   <script>
     const form = document.querySelector('#scan-form');
+    const configForm = document.querySelector('#config-form');
     const input = document.querySelector('#repository-url');
     const button = document.querySelector('#scan-button');
+    const indexButton = document.querySelector('#index-button');
+    const configureButton = document.querySelector('#configure-button');
     const errorMessage = document.querySelector('#error-message');
     const results = document.querySelector('#results');
 
@@ -209,29 +233,64 @@
       results.style.display = 'block';
     }
 
-    form.addEventListener('submit', async (event) => {
+    async function configureIndexing() {
+      const response = await fetch('/api/configure', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          openai_api_key: document.querySelector('#openai-key').value,
+          database_url: document.querySelector('#database-url').value,
+          embedding_model: document.querySelector('#embedding-model').value
+        })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.error || 'Indexing configuration failed.');
+      errorMessage.textContent = 'Indexing connection configured for this server session.';
+      errorMessage.style.display = 'block';
+      errorMessage.style.borderColor = 'var(--teal)';
+      errorMessage.style.background = '#e1f0eb';
+      errorMessage.style.color = 'var(--teal-dark)';
+    }
+
+    configForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      configureButton.disabled = true;
+      try { await configureIndexing(); }
+      catch (error) { errorMessage.textContent = error.message; errorMessage.style.display = 'block'; }
+      finally { configureButton.disabled = false; }
+    });
+
+    async function submitScan(event, shouldIndex = false) {
       event.preventDefault();
       errorMessage.style.display = 'none';
       results.style.display = 'none';
       button.disabled = true;
-      button.textContent = 'Scanning...';
+      indexButton.disabled = true;
+      button.textContent = shouldIndex ? 'Scanning + indexing...' : 'Scanning...';
       try {
-        const response = await fetch('/api/scan', {
+        const response = await fetch(shouldIndex ? '/api/scan-index' : '/api/scan', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ repository_url: input.value.trim() })
         });
         const payload = await response.json();
         if (!response.ok) throw new Error(payload.error || 'The scan could not be completed.');
-        renderProfile(payload);
+        if (shouldIndex) {
+          renderProfile(payload.profile);
+          setText('#finding-subtitle', `${payload.indexed_findings} findings indexed in PostgreSQL`);
+        } else renderProfile(payload);
       } catch (error) {
         errorMessage.textContent = error.message;
         errorMessage.style.display = 'block';
       } finally {
         button.disabled = false;
+        indexButton.disabled = false;
         button.textContent = 'Scan repository';
       }
-    });
+    }
+
+    form.addEventListener('submit', submitScan);
+    indexButton.addEventListener('click', (event) => submitScan(event, true));
   </script>
 </body>
 </html>

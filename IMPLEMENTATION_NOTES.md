@@ -16,10 +16,14 @@ The current result should be understood as an evidence profile, not a final stat
 - `src/models.py` defines the `AIFinding` and `RepositoryAIProfile` dataclasses used as the structured contract for later governance analysis.
 - `src/service.py` centralizes the clone, scan, and detection workflow so the CLI and web API behave consistently.
 - `src/main.py` provides the command-line interface with readable and JSON output.
-- `src/server.py` provides a local Python HTTP server with `POST /api/scan` and `GET /api/health` endpoints.
+- `src/server.py` provides a local Python HTTP server with `GET /api/health`, `POST /api/configure`, `POST /api/scan`, and `POST /api/scan-index` endpoints.
 - `src/web/index.html` provides the browser interface for entering any accessible GitHub repository URL and reviewing the scan results.
+- `src/runtime_config.py` stores the OpenAI key, PostgreSQL URL, and embedding model in process memory only.
+- `src/embeddings.py` converts structured findings into OpenAI embeddings.
+- `src/vector_store.py` creates the pgvector table and persists finding metadata plus vectors.
+- `docker-compose.yml` provides an optional local PostgreSQL 16 + pgvector development service.
 
-The implementation uses Python 3.10+ standard-library modules including `argparse`, `dataclasses`, `http.server`, `json`, `pathlib`, `re`, `subprocess`, and `tempfile`. No repository contents are sent to external AI APIs. Policy evaluation, embeddings, pgvector, and LLM reasoning are intentionally deferred.
+The implementation uses Python 3.10+ standard-library modules including `argparse`, `dataclasses`, `http.server`, `json`, `pathlib`, `re`, `subprocess`, and `tempfile`. Optional dependencies in `requirements.txt` provide the OpenAI client and `psycopg` PostgreSQL driver. The scanner remains local; only structured finding text is sent to OpenAI when the user explicitly chooses indexing. Policy evaluation and the LLM governance agent remain deferred.
 
 ## Implementation process
 
@@ -29,7 +33,9 @@ The implementation uses Python 3.10+ standard-library modules including `argpars
 4. Added categorized detection rules for providers, models, prompts, embeddings, vector databases, RAG, agents, MCP, data flows, and AI configuration.
 5. Added a shared service layer so the CLI and browser frontend use the exact same scanning behavior for any repository URL.
 6. Added readable CLI output, JSON output, API error responses, frontend loading/error states, and detailed evidence rendering.
-7. Validated local fixture scans, ignored-directory behavior, URL normalization, invalid URL handling, frontend delivery, API health checks, and a real scan of the OpenAI quickstart repository.
+7. Added an explicit embedding/indexing boundary: findings are converted to embeddings and inserted into PostgreSQL/pgvector, without implementing policy evaluation yet.
+8. Added a process-local configuration flow for the OpenAI key, PostgreSQL URL, and embedding model. Credentials are accepted through the UI but are not persisted, displayed, or included in scan results.
+9. Validated local fixture scans, ignored-directory behavior, URL normalization, invalid URL handling, frontend delivery, API health checks, configuration validation, and a real scan of the OpenAI quickstart repository. Docker was not installed in the development environment, so the Compose database was not started there.
 
 ## Running the scanner
 
@@ -47,6 +53,21 @@ python src/server.py
 ```
 
 Then open `http://127.0.0.1:8000` and submit an accessible GitHub repository URL. URLs containing `?` or `&` should be quoted when entered in a zsh terminal.
+
+To use indexing, install `requirements.txt`, start the included database with `docker compose up -d postgres`, enter the OpenAI API key and PostgreSQL URL in the UI, select **Configure indexing**, and then use **Scan + index findings**. The default local database URL is `postgresql://governance:governance-local-only@127.0.0.1:5432/governance`. The current schema is designed for `text-embedding-3-small` and its 1536-dimensional vectors.
+
+The indexing flow is:
+
+```text
+Repository URL
+	-> local Git clone and AI evidence scan
+	-> structured finding text
+	-> OpenAI embeddings API
+	-> PostgreSQL + pgvector
+	-> future policy retrieval layer
+```
+
+The scanner does not yet perform semantic policy retrieval, compliance classification, or PASS/WARNING/FAIL decisions.
 
 ## Next Steps
 

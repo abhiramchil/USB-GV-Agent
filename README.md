@@ -12,7 +12,21 @@ This first version scans a Git repository locally and produces structured eviden
 
 ## Install and run
 
-Python 3.10+ and the `git` command are required. There are no third-party Python dependencies for this version.
+Python 3.10+ and the `git` command are required. Install the optional embedding and vector database dependencies with:
+
+```bash
+pip install -r requirements.txt
+```
+
+The scan-only workflow does not require those packages. The indexing workflow requires an accessible PostgreSQL database with the `pgvector` extension available.
+
+For a local development database, start the included pgvector service:
+
+```bash
+docker compose up -d postgres
+```
+
+Use `postgresql://governance:governance-local-only@127.0.0.1:5432/governance` as the PostgreSQL URL in the UI. These credentials are intended only for local development.
 
 ```bash
 python src/main.py https://github.com/example/example-repo
@@ -32,6 +46,8 @@ python src/server.py
 ```
 
 Open <http://127.0.0.1:8000> and paste any accessible GitHub repository URL. The browser sends the URL to `POST /api/scan`; the backend performs the same local clone and scan as the CLI, then returns the complete JSON `RepositoryAIProfile`. The dashboard displays providers, models, feature signals, finding counts, file locations, evidence, and explanations.
+
+For vector indexing, enter an OpenAI API key and PostgreSQL connection URL in the **Indexing connection** panel, configure the session, and select **Scan + index findings**. The backend sends only structured finding text to OpenAI's embeddings endpoint, then stores finding metadata and vectors in `ai_governance_findings`. Credentials remain in server memory only and are not written to disk or returned by the API. The default `text-embedding-3-small` model uses a 1536-dimensional pgvector column.
 
 The checkout is deleted automatically after scanning. Files larger than 1 MB, binary files, and irrelevant directories are skipped.
 

@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ai-governance-postgres
+    environment:
+      POSTGRES_DB: governance
+      POSTGRES_USER: governance
+      POSTGRES_PASSWORD: governance-local-only
+    ports:
+      - "5432:5432"
+    volumes:
+      - governance-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  governance-postgres-data:
