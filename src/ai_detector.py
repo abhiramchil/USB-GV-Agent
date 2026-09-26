@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import re
 from typing import Pattern
 
+from ai_classifier import AIUsageClassifier, DEFAULT_MODEL_PATH
 from models import AIFinding, RepositoryAIProfile
 from scanner import RepositoryFile
 
@@ -49,8 +50,20 @@ AI_RULES = [
 ]
 
 
-def detect_ai_usage(files: list[RepositoryFile], repository: str) -> RepositoryAIProfile:
-    """Apply every registered rule and summarize its evidence."""
+def detect_ai_usage(
+    files: list[RepositoryFile],
+    repository: str,
+    classifier: AIUsageClassifier | None = None,
+) -> RepositoryAIProfile:
+    """Find rule candidates and validate only those candidates with the classifier.
+
+    The classifier is intentionally not run on every repository line. Before a
+    model is trained, the rule-only behavior remains available so the scanner
+    can still produce candidate evidence and guide the training workflow.
+    """
+    if classifier is None and DEFAULT_MODEL_PATH.exists():
+        classifier = AIUsageClassifier(DEFAULT_MODEL_PATH)
+
     findings: list[AIFinding] = []
     providers: set[str] = set()
     models: set[str] = set()
@@ -62,14 +75,21 @@ def detect_ai_usage(files: list[RepositoryFile], repository: str) -> RepositoryA
             for detection_rule in AI_RULES:
                 if not any(pattern.search(line) for pattern in detection_rule.patterns):
                     continue
+                evidence = line.strip()[:500]
+                classifier_result = classifier.predict(evidence) if classifier else None
+                if classifier_result and not classifier_result["is_ai_usage"]:
+                    continue
                 findings.append(
                     AIFinding(
                         file_path=repository_file.path,
                         line_number=line_number,
                         category=detection_rule.category,
                         detected_technology=detection_rule.technology,
-                        evidence=line.strip()[:500],
+                        evidence=evidence,
                         explanation=detection_rule.explanation,
+                        trigger_rule=detection_rule.explanation,
+                        classifier_confidence=(classifier_result["confidence"] if classifier_result else None),
+                        classifier_status=(classifier_result["status"] if classifier_result else "UNVALIDATED"),
                     )
                 )
                 if detection_rule.category == "MODEL_PROVIDER":

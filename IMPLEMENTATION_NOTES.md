@@ -21,6 +21,10 @@ The current result should be understood as an evidence profile, not a final stat
 - `src/runtime_config.py` stores the OpenAI key, PostgreSQL URL, and embedding model in process memory only.
 - `src/embeddings.py` converts structured findings into OpenAI embeddings.
 - `src/vector_store.py` creates the pgvector table and persists finding metadata plus vectors.
+- `src/ai_classifier.py` loads the local joblib classifier and applies the configurable 0.75 confirmation threshold.
+- `src/train_ai_classifier.py` trains the pandas/scikit-learn TF-IDF + Logistic Regression pipeline.
+- `data/ai_usage_training.csv` contains 286 balanced positive and negative snippets.
+- `models/ai_usage_classifier.joblib` stores the trained pipeline used by detector validation.
 - `docker-compose.yml` provides an optional local PostgreSQL 16 + pgvector development service.
 
 The implementation uses Python 3.10+ standard-library modules including `argparse`, `dataclasses`, `http.server`, `json`, `pathlib`, `re`, `subprocess`, and `tempfile`. Optional dependencies in `requirements.txt` provide the OpenAI client and `psycopg` PostgreSQL driver. The scanner remains local; only structured finding text is sent to OpenAI when the user explicitly chooses indexing. Policy evaluation and the LLM governance agent remain deferred.
@@ -36,6 +40,7 @@ The implementation uses Python 3.10+ standard-library modules including `argpars
 7. Added an explicit embedding/indexing boundary: findings are converted to embeddings and inserted into PostgreSQL/pgvector, without implementing policy evaluation yet.
 8. Added a process-local configuration flow for the OpenAI key, PostgreSQL URL, and embedding model. Credentials are accepted through the UI but are not persisted, displayed, or included in scan results.
 9. Validated local fixture scans, ignored-directory behavior, URL normalization, invalid URL handling, frontend delivery, API health checks, configuration validation, and a real scan of the OpenAI quickstart repository. Docker was not installed in the development environment, so the Compose database was not started there.
+10. Added and trained a local ML validation layer. Rule matches are now candidates; only candidates reaching the configured confidence threshold become validated findings, with classifier confidence and trigger-rule metadata preserved.
 
 ## Running the scanner
 
@@ -68,6 +73,8 @@ Repository URL
 ```
 
 The scanner does not yet perform semantic policy retrieval, compliance classification, or PASS/WARNING/FAIL decisions.
+
+The ML layer can be retrained with `python src/train_ai_classifier.py`. Its current test run reached 0.97 accuracy, 0.97 precision, 0.97 recall, and 0.97 F1 on the held-out split. These metrics describe the included training examples and should not be treated as production accuracy without a larger labeled repository corpus.
 
 ## Next Steps
 

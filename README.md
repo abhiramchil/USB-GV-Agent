@@ -7,6 +7,8 @@ This first version scans a Git repository locally and produces structured eviden
 - `src/repo_loader.py` validates URLs and clones repositories into a temporary directory.
 - `src/scanner.py` filters relevant source/configuration/documentation files and safely reads them.
 - `src/ai_detector.py` applies an extensible registry of local regex detection rules.
+- `src/ai_classifier.py` validates rule candidates with a local TF-IDF + Logistic Regression model.
+- `src/train_ai_classifier.py` trains and evaluates the classifier from `data/ai_usage_training.csv`.
 - `src/models.py` defines `AIFinding` and `RepositoryAIProfile` dataclasses.
 - `src/main.py` provides the command-line interface and readable or JSON output.
 
@@ -64,3 +66,30 @@ Findings: 4
 ```
 
 The JSON profile preserves file paths, line numbers, evidence, categories, and explanations for a future governance policy engine.
+
+## ML validation layer
+
+The scanner uses two stages:
+
+```text
+Repository -> rule-based candidate detection -> AIUsageClassifier -> validated findings
+```
+
+Train or retrain the local classifier with:
+
+```bash
+python src/train_ai_classifier.py
+```
+
+This loads the balanced examples in `data/ai_usage_training.csv`, performs a stratified train/test split, prints accuracy, precision, recall, F1, a confusion matrix, and a classification report, then saves the complete pipeline to `models/ai_usage_classifier.joblib`.
+
+The classifier uses character n-gram TF-IDF features and Logistic Regression. Character features work well for short code snippets because they preserve SDK names, punctuation, and call patterns. A positive probability must reach the configurable default threshold of `0.75` before a candidate is confirmed. Candidates below that threshold are not included as validated findings.
+
+Try the standalone classifier:
+
+```bash
+python src/ai_classifier.py "from openai import OpenAI"
+python src/ai_classifier.py "# TODO: add AI later"
+```
+
+Confirmed findings preserve `trigger_rule`, `classifier_confidence`, and `classifier_status` in addition to the original file and line evidence. The classifier is only applied to lines already identified by the rule detector; it is not run against every repository line.

@@ -1,0 +1,287 @@
+text,label
+"from openai import OpenAI",1
+"client = OpenAI(api_key=os.environ['OPENAI_API_KEY'])",1
+"client.responses.create(model='gpt-5', input=prompt)",1
+"client.chat.completions.create(model=""gpt-4o"", messages=messages)",1
+"from azure.ai.inference import ChatCompletionsClient",1
+"azure_client.complete(messages=messages, model='gpt-4o')",1
+"from anthropic import Anthropic",1
+"message = anthropic.messages.create(model='claude-3-5-sonnet', messages=messages)",1
+"import google.generativeai as genai",1
+"response = gemini_model.generate_content(user_prompt)",1
+"from google.genai import Client",1
+"client.models.generate_content(model='gemini-2.0-flash', contents=text)",1
+"from transformers import pipeline",1
+"classifier = pipeline('sentiment-analysis')",1
+"outputs = tokenizer(text, return_tensors='pt'); model(**outputs)",1
+"model = SentenceTransformer('all-MiniLM-L6-v2')",1
+"embedding = model.encode(text)",1
+"import torch; logits = neural_network(torch.tensor(batch))",1
+"with torch.no_grad(): predictions = model(inputs)",1
+"import tensorflow as tf; probabilities = keras_model.predict(features)",1
+"bedrock_runtime.invoke_model(modelId='amazon.titan-text-express-v1', body=payload)",1
+"response = boto3.client('bedrock-runtime').converse(modelId=model_id, messages=messages)",1
+"ollama.chat(model='llama3.2', messages=messages)",1
+"response = ollama.generate(model='mistral', prompt=prompt)",1
+"from langchain_openai import ChatOpenAI",1
+"chain = prompt_template | ChatOpenAI(model='gpt-4o-mini')",1
+"retriever = vectorstore.as_retriever(); docs = retriever.invoke(question)",1
+"db.similarity_search(query, k=4)",1
+"embeddings = OpenAIEmbeddings(model='text-embedding-3-small')",1
+"vectors = embedding_model.embed_documents(documents)",1
+"rag_chain = retriever | prompt | llm",1
+"context = await vector_store.similarity_search(user_question)",1
+"system_prompt = 'You are a helpful support assistant.'",1
+"prompt = ChatPromptTemplate.from_messages(messages)",1
+"agent = create_react_agent(llm, tools)",1
+"executor = AgentExecutor(agent=agent, tools=tools)",1
+"crew = Crew(agents=[researcher], tasks=[task])",1
+"from mcp.server.fastmcp import FastMCP",1
+"mcp_client.call_tool('search_docs', {'query': query})",1
+"const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });",1
+"const result = await openai.responses.create({ model: 'gpt-4.1', input });",1
+"const completion = await anthropic.messages.create({ model: 'claude-3-haiku' });",1
+"const answer = await model.generateContent(prompt);",1
+"model.generate(input_ids, max_new_tokens=32)",1
+"pipeline = pipeline(task='text-generation', model='distilgpt2')",1
+"embedding_dimension = len(embedder.encode(document))",1
+"response = llm.invoke('Summarize this document')",1
+"completion = openai.Completion.create(engine='text-davinci-003', prompt=prompt)",1
+"from llama_index.core import VectorStoreIndex; index.as_query_engine()",1
+"AIClient.generate(prompt=prompt, temperature=0.2)",1
+"# TODO: add AI support later",0
+"AI will transform banking",0
+"README: Our company uses artificial intelligence across the industry.",0
+"model = UserModel()",0
+"embedding_dimension = 10",0
+"class Model: pass",0
+"class UserModel:\n    pass",0
+"The machine learning roadmap is described in this document.",0
+"This README mentions machine learning but contains no implementation.",0
+"AI strategy and responsible innovation are company priorities.",0
+"# Future work: integrate a language model",0
+"model_name = 'customer_account_model'",0
+"database_model = Model(table='users')",0
+"embedding = {'x': 1, 'y': 2}",0
+"model = UserModel(fields=fields)",0
+"The model policy describes our business process.",0
+"Our product vision includes artificial intelligence someday.",0
+"# Documentation: embeddings are discussed in the glossary.",0
+"embedding_size = 384",0
+"vector = [0.2, 0.4, 0.8]",0
+"class ModelConfig:\n    temperature = 20",0
+"The word RAG appears in this release note only.",0
+"AI agent hiring plan for next year",0
+"prompt = input('Enter your name: ')",0
+"model = InvoiceModel.load(record)",0
+"UserModel.predict() returns a database record.",0
+"# TODO: connect to a chatbot API",0
+"This configuration documents a possible Gemini migration.",0
+"The embedding dimension is part of the database schema.",0
+"README: vector search is a planned feature.",0
+"class DataPipeline:\n    def run(self): pass",0
+"model = PricingModel(weights=weights)",0
+"The project has no external machine learning dependencies.",0
+"We discussed OpenAI in the architecture meeting notes.",0
+"# Anthropic integration will be evaluated later",0
+"The user prompt is shown as an example in this README.",0
+"temperature = 72 degrees Fahrenheit",0
+"max_tokens is a field in the API documentation example",0
+"MCP stands for a manufacturing control process here.",0
+"model_id = 'internal-report-v2'",0
+"embedding = text.encode('utf-8')",0
+"The classifier label is stored in a CSV file.",0
+"pipeline_name = 'nightly_data_pipeline'",0
+"agent = CustomerServiceAgent()",0
+"The RAG status report summarizes quarterly revenue.",0
+"# AI implementation coming soon",0
+"Company policy prohibits uploading sensitive data to external services.",0
+"machine_learning_notes.md contains background reading.",0
+"class ForecastModel:\n    def fit(self, rows): return rows",0
+"model = pathlib.Path('model.json')",0
+"The prompt for this survey is printed to the terminal.",0
+"openai is mentioned in the list of competitors.",0
+"vector_store = {'users': 3}",0
+"This page explains what a foundation model is.",0
+"agent_executor is a planned variable name only.",0
+"RAG is an acronym in a product title.",0
+"The model field is required in a database migration.",0
+"embedding_dimension = 1536",0
+"A future release may add Claude support.",0
+"The document loader is a CSV reader.",0
+"class Pipeline:\n    def execute(self): return None",0
+"AI usage is outside the scope of this sample README.",0
+"Our data model has a UserModel and OrderModel.",0
+"prompt_template.md is a documentation file.",0
+"No inference service is configured in this project.",0
+"The vector database discussion is theoretical.",0
+"model = WeatherModel(location)",0
+"This example uses the word transformer in a mechanical context.",0
+"A test fixture contains fake OpenAI text.",0
+"The report describes a possible RAG architecture.",0
+"configuration = {'temperature': 'room temperature'}",0
+"# TODO: investigate embeddings",0
+"The agent represents a software support employee.",0
+"README: GPT is a historical acronym in this article.",0
+"The application stores model metadata only.",0
+"This code has no model inference calls.",0
+"Future work includes vector search documentation.",0
+"The project uses pandas for tabular analysis.",0
+"A prompt is a question shown in the user interface.",0
+"The API key is documented as a placeholder only.",0
+"model = AccountModel(repository)",0
+"AI governance is the topic of this report.",0
+"The embedding column stores a text length.",0
+"No LLM client is imported here.",0
+"The pipeline is a CI pipeline.",0
+"This is a plain Java class named Model.",0
+"The README compares Claude and Gemini products.",0
+"The system prompt is a shell prompt in this tutorial.",0
+"The vector store is an in-memory dictionary.",0
+"MCP is mentioned in a conference agenda.",0
+"The classifier is a rule label, not a machine learning model.",0
+"This model is a financial forecasting spreadsheet.",0
+"AI support is a backlog item.",0
+"The project documentation contains no executable AI code.",0
+"pipeline('text-classification')",1
+"classifier = pipeline('text-classification')",1
+"sentiment_pipeline = pipeline(task='sentiment-analysis')",1
+"pipe = pipeline('text-generation', model='gpt2')",1
+"outputs = pipeline('question-answering')(question=question, context=context)",1
+"bedrock_runtime.invoke_model(...) ",1
+"bedrock_runtime.invoke_model(modelId=model_id, body=payload)",1
+"response = bedrock_runtime.invoke_model(modelId='amazon.titan-text-express-v1', body=body)",1
+"runtime.invoke_model(modelId='cohere.command-text-v14', body=body)",1
+"client.invoke_model(modelId=model_id, body=request_body)",1
+"The deployment pipeline is not a model inference pipeline.",0
+"pipeline_config = {'name': 'nightly'}",0
+"The text classification is performed manually by reviewers.",0
+"A pipe carries water through the laboratory.",0
+"pipeline_name = 'release-pipeline'",0
+"The Bedrock is part of a national park description.",0
+"invoke_model is listed in an API compatibility document.",0
+"model_id refers to a database identifier only.",0
+"The runtime invokes a normal business function.",0
+"No cloud model runtime is configured.",0
+"pipeline('text-classification')",1
+"pipeline('text-classification')",1
+"pipeline('text-classification')",1
+"pipeline('text-classification')",1
+"pipeline('text-classification')",1
+"pipeline('sentiment-analysis')",1
+"pipeline('sentiment-analysis')",1
+"pipeline('text-generation')",1
+"pipeline('question-answering')",1
+"pipeline('zero-shot-classification')",1
+"pipeline means the release automation sequence in this document.",0
+"The pipeline is a database migration workflow.",0
+"pipeline = build_deployment_pipeline()",0
+"The text classification section is a manual QA checklist.",0
+"This pipeline diagram shows network traffic.",0
+"The sentiment analysis is a human survey category.",0
+"question answering is a customer support process.",0
+"The generation pipeline creates PDF files.",0
+"zero-shot is a placeholder label in a test fixture.",0
+"This code calls no machine learning pipeline.",0
+"from openai import AzureOpenAI; client = AzureOpenAI(api_version='2024-10-21')",1
+"openai_client.responses.create(model=os.getenv('MODEL_NAME'), input=contents)",1
+"messages = [{'role': 'system', 'content': system_prompt}]",1
+"anthropic_client.messages.stream(model='claude-3-7-sonnet', messages=messages)",1
+"claude = Anthropic().messages.create(max_tokens=100, model=model_name, messages=messages)",1
+"gemini = genai.GenerativeModel('gemini-1.5-pro'); gemini.generate_content(prompt)",1
+"google_client.models.embed_content(model='text-embedding-004', contents=documents)",1
+"from transformers import AutoModelForCausalLM; outputs = model.generate(**inputs)",1
+"tokenizer = AutoTokenizer.from_pretrained('bert-base-uncased')",1
+"classifier = pipeline('zero-shot-classification', model='facebook/bart-large-mnli')",1
+"sentence_vectors = sentence_transformer.encode(sentences, normalize_embeddings=True)",1
+"torch_model = torch.jit.load('classifier.pt'); result = torch_model(features)",1
+"tensorflow.saved_model.load('model_dir').signatures['serving_default'](input=x)",1
+"keras_model.predict_on_batch(batch)",1
+"bedrock.converse(modelId='anthropic.claude-3', messages=messages)",1
+"bedrock_runtime.invoke_model_with_response_stream(modelId=model_id, body=body)",1
+"ollama.embeddings(model='nomic-embed-text', prompt=document)",1
+"ollama.pull('llama3.1')",1
+"llm = ChatOpenAI(api_key=key, model='gpt-4o-mini')",1
+"from langchain_anthropic import ChatAnthropic; llm.invoke(prompt)",1
+"Document(page_content=text); vectorstore.add_documents(documents)",1
+"retrieved = pinecone_index.query(vector=query_embedding, top_k=5, include_metadata=True)",1
+"collection.query(query_embeddings=[embedding], n_results=3)",1
+"qdrant_client.search(collection_name='docs', query_vector=vector)",1
+"weaviate_client.collections.get('Documents').query.near_text(query='policy')",1
+"index = VectorStoreIndex.from_documents(documents)",1
+"query_engine = index.as_query_engine(); response = query_engine.query(question)",1
+"prompt_value = prompt_template.invoke({'context': context, 'question': question})",1
+"formatted_prompt = f'Summarize the following text: {text}'",1
+"system_message = SystemMessage(content='Answer only from the supplied context')",1
+"tool_call = agent.invoke({'input': user_question})",1
+"graph = StateGraph(AgentState); graph.add_node('assistant', call_model)",1
+"crew.kickoff(inputs={'topic': topic})",1
+"server = FastMCP('document-tools'); @server.tool()",1
+"session.call_tool('get_weather', {'city': city})",1
+"mcp = ClientSession(read_stream, write_stream); await mcp.list_tools()",1
+"const completion = await client.chat.completions.create({messages, model});",1
+"const embedding = await openai.embeddings.create({model: 'text-embedding-3-small', input: text});",1
+"const response = await bedrockClient.send(new ConverseCommand({modelId, messages}));",1
+"const result = await ollama.chat({model: 'llama3.1', messages});",1
+"const chain = new RunnableSequence({first: prompt, last: model});",1
+"const docs = await vectorStore.similaritySearch(question, 5);",1
+"const answer = await retriever.invoke(query);",1
+"model = AutoModelForSequenceClassification.from_pretrained(model_name)",1
+"outputs = model(**batch); loss = outputs.loss",1
+"embeddings = client.embeddings.create(input=chunks, model=embedding_model)",1
+"response = model.generate_content([system_instruction, user_prompt])",1
+"prediction = inference_session.run(None, {'input': tensor})",1
+"onnx_model = ort.InferenceSession('sentiment.onnx'); onnx_model.run(None, inputs)",1
+"response = llm.predict('Classify this support ticket')",1
+"result = retriever.get_relevant_documents(query)",1
+"memory = ConversationBufferMemory(); chain.invoke({'question': question})",1
+"AI is mentioned only in the project title.",0
+"The model directory contains static JSON fixtures.",0
+"embedding_dimension is validated as a positive integer.",0
+"This prompt asks a human reviewer to answer a survey.",0
+"The pipeline runs unit tests in continuous integration.",0
+"A vector is used for a two-dimensional geometry example.",0
+"The README lists GPT as a possible competitor product.",0
+"No provider SDK is present in the dependency file.",0
+"from openai import OpenAI\nclient = OpenAI()",1
+"from openai import OpenAI\nopenai_client = OpenAI(api_key=key)",1
+"from openai import OpenAI\nresponse = OpenAI().responses.create(model='gpt-5', input=text)",1
+"model = SentenceTransformer('all-MiniLM-L6-v2')",1
+"model = SentenceTransformer('all-MiniLM-L6-v2'); model.encode(document)",1
+"embedding = SentenceTransformer('all-MiniLM-L6-v2').encode(text)",1
+"pipeline('text-classification')",1
+"sentiment = pipeline('text-classification'); sentiment(text)",1
+"bedrock_runtime.invoke_model(modelId='amazon.titan-text-express-v1', body=body)",1
+"bedrock_runtime.invoke_model(...)",1
+"from openai import OpenAI  # imported for a real model client",1
+"The class Model only stores a database row.",0
+"UserModel() creates a user record.",0
+"embedding_dimension = 64",0
+"pipeline = DeploymentPipeline(config)",0
+"The Bedrock is a geological formation.",0
+"SentenceTransformer is mentioned in a migration note.",0
+"OpenAI is listed in the vendor comparison table.",0
+"A text classification task is assigned to a human reviewer.",0
+"model = CustomerModel()",0
+"The repository does not call any inference API.",0
+"model = SentenceTransformer('all-MiniLM-L6-v2'); model.encode(document)",1
+"model = SentenceTransformer('all-MiniLM-L6-v2'); vectors = model.encode(texts)",1
+"embedding = model.encode(text)",1
+"sentence_model.encode(document, normalize_embeddings=True)",1
+"embeddings = SentenceTransformer(model_name).encode(chunks)",1
+"embedder = SentenceTransformer('paraphrase-MiniLM-L3-v2')",1
+"vector = encoder.encode(query)",1
+"document_embedding = encoder.encode(document_text)",1
+"semantic_vectors = model.encode(documents, batch_size=32)",1
+"query_vector = sentence_transformer.encode(query)",1
+"A model class represents a database entity.",0
+"The document describes a model without running it.",0
+"The encoder field stores a user preference.",0
+"A vector encodes the direction of a line segment.",0
+"The embedding column stores the length of a paragraph.",0
+"The model name is a field in a JSON fixture.",0
+"This sentence mentions semantic vectors in documentation.",0
+"The query encoder is a human role in the search team.",0
+"Sentence data is encoded as UTF-8 bytes.",0
+"The model output is an archived report.",0
+"The word embedding appears in a glossary definition.",0
