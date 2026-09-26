@@ -1,0 +1,67 @@
+# Implementation Notes
+
+## What was built
+
+The project is a local AI Governance Repository Scanner. It accepts a public or otherwise accessible Git repository URL, clones the repository into a temporary directory, scans relevant source and configuration files, and creates a structured `RepositoryAIProfile` containing AI-related evidence.
+
+The scanner looks for providers and technologies such as OpenAI, Anthropic, Gemini, Hugging Face, LangChain, vector databases, embeddings, RAG, AI agents, MCP, model names, prompts, and inference calls. Each match becomes an `AIFinding` containing the file path, line number, category, detected technology, source evidence, and a short explanation.
+
+The current result should be understood as an evidence profile, not a final statement that the repository definitely runs an AI model. A detected keyword or import can be unused, part of documentation, an example, a dependency that is never imported, or a false positive.
+
+## Architecture and technologies
+
+- `src/repo_loader.py` validates repository URLs, removes browser tracking parameters from HTTP(S) URLs, clones with the system Git executable, and cleans up temporary directories.
+- `src/scanner.py` discovers supported source, configuration, and documentation files while skipping generated, vendor, binary, unreadable, and oversized files.
+- `src/ai_detector.py` applies an extensible registry of regular-expression rules and preserves line-level evidence.
+- `src/models.py` defines the `AIFinding` and `RepositoryAIProfile` dataclasses used as the structured contract for later governance analysis.
+- `src/service.py` centralizes the clone, scan, and detection workflow so the CLI and web API behave consistently.
+- `src/main.py` provides the command-line interface with readable and JSON output.
+- `src/server.py` provides a local Python HTTP server with `POST /api/scan` and `GET /api/health` endpoints.
+- `src/web/index.html` provides the browser interface for entering any accessible GitHub repository URL and reviewing the scan results.
+
+The implementation uses Python 3.10+ standard-library modules including `argparse`, `dataclasses`, `http.server`, `json`, `pathlib`, `re`, `subprocess`, and `tempfile`. No repository contents are sent to external AI APIs. Policy evaluation, embeddings, pgvector, and LLM reasoning are intentionally deferred.
+
+## Implementation process
+
+1. Defined dataclasses for findings and repository profiles so scanner output can later feed a governance engine.
+2. Separated repository loading, file scanning, AI detection, and application serving into focused modules.
+3. Added explicit file and directory filters to keep scans focused on relevant source, configuration, and documentation content.
+4. Added categorized detection rules for providers, models, prompts, embeddings, vector databases, RAG, agents, MCP, data flows, and AI configuration.
+5. Added a shared service layer so the CLI and browser frontend use the exact same scanning behavior for any repository URL.
+6. Added readable CLI output, JSON output, API error responses, frontend loading/error states, and detailed evidence rendering.
+7. Validated local fixture scans, ignored-directory behavior, URL normalization, invalid URL handling, frontend delivery, API health checks, and a real scan of the OpenAI quickstart repository.
+
+## Running the scanner
+
+Command line:
+
+```bash
+python src/main.py 'https://github.com/openai/openai-quickstart-python?utm_source=chatgpt.com'
+python src/main.py 'https://github.com/openai/openai-quickstart-python' --json
+```
+
+Web interface:
+
+```bash
+python src/server.py
+```
+
+Then open `http://127.0.0.1:8000` and submit an accessible GitHub repository URL. URLs containing `?` or `&` should be quoted when entered in a zsh terminal.
+
+## Next Steps
+
+The main limitation is detection confidence. The current rule-based scanner can correctly report the number of matching providers, models, and evidence points it found, but those counts do not prove that an AI model actually exists or is used at runtime. One or two evidence points may be misleading because they can come from dead code, tests, comments, examples, documentation, unused dependencies, configuration templates, or generic terms that match a rule accidentally.
+
+The next version should separate **evidence detection** from **AI usage confirmation**. Useful improvements include:
+
+- Add confidence scores and evidence weighting instead of treating every match equally.
+- Inspect imports, call sites, dependency manifests, environment variables, and data flow together to determine whether a detected provider or model is actually reachable.
+- Distinguish production code from tests, examples, comments, documentation, and generated files.
+- Add repository-level correlation so multiple weak signals can support a conclusion while isolated weak signals remain warnings.
+- Build a labeled set of repositories and false-positive examples to measure precision and recall.
+- Evaluate a lightweight ML or local model-based classifier after collecting that labeled data. ML should supplement the deterministic evidence rather than replace the file and line evidence.
+- Add an optional execution-aware or static analysis phase to verify whether model clients are instantiated and invoked.
+- Preserve uncertainty in the output with statuses such as `CONFIRMED`, `LIKELY`, `POSSIBLE`, and `NOT_CONFIRMED`.
+- Add tests for false positives, inactive configurations, documentation-only mentions, and repositories that contain AI dependencies without actual model usage.
+
+These improvements should happen before policy evaluation so downstream governance decisions are based on calibrated evidence and explicit uncertainty rather than raw keyword counts.

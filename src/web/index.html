@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal / AI Governance Scanner</title>
+  <style>
+    :root {
+      --ink: #172a3a;
+      --muted: #667884;
+      --paper: #f5f2ea;
+      --panel: #fffdf8;
+      --line: #d9ded8;
+      --teal: #087f78;
+      --teal-dark: #075b59;
+      --coral: #e86f51;
+      --amber: #b77723;
+      --shadow: 0 18px 45px rgba(23, 42, 58, .10);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .35;
+      background-image: linear-gradient(rgba(8, 127, 120, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(8, 127, 120, .05) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+    .shell { position: relative; width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 42px 0 70px; }
+    .masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 42px; }
+    .kicker { color: var(--teal); font: 700 12px/1.2 Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { max-width: 720px; margin: 12px 0 14px; font-size: clamp(42px, 7vw, 82px); line-height: .94; font-weight: 500; letter-spacing: -2px; }
+    .intro { max-width: 600px; margin: 0; color: var(--muted); font: 17px/1.55 Arial, sans-serif; }
+    .status { display: inline-flex; align-items: center; gap: 8px; padding: 10px 13px; border: 1px solid var(--line); background: rgba(255, 253, 248, .75); color: var(--muted); font: 700 12px Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+    .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--teal); }
+    .scan-panel { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: end; padding: 26px; background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+    label { display: block; margin-bottom: 10px; color: var(--muted); font: 700 12px Arial, sans-serif; text-transform: uppercase; letter-spacing: 1px; }
+    input { width: 100%; padding: 16px 17px; border: 1px solid #bfcac6; background: #fff; color: var(--ink); font: 16px Arial, sans-serif; outline: none; }
+    input:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(8, 127, 120, .13); }
+    button { min-height: 52px; padding: 0 24px; border: 0; background: var(--coral); color: #fff; cursor: pointer; font: 700 13px Arial, sans-serif; letter-spacing: .7px; text-transform: uppercase; }
+    button:hover { background: #cf573c; }
+    button:disabled { cursor: wait; opacity: .65; }
+    .hint { margin: 11px 0 0; color: var(--muted); font: 13px/1.4 Arial, sans-serif; }
+    .error { display: none; margin-top: 18px; padding: 14px 16px; border-left: 4px solid var(--coral); background: #fff0eb; color: #8e3a2b; font: 14px/1.4 Arial, sans-serif; }
+    .results { display: none; margin-top: 46px; animation: rise .45s ease both; }
+    .results-header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 20px; }
+    h2 { margin: 0; font-size: 34px; font-weight: 500; }
+    .scanned-url { max-width: 480px; overflow: hidden; color: var(--muted); font: 13px Arial, sans-serif; text-overflow: ellipsis; white-space: nowrap; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+    .stat { min-height: 112px; padding: 18px; border-top: 3px solid var(--teal); background: var(--panel); }
+    .stat:nth-child(2) { border-color: var(--coral); }
+    .stat:nth-child(3) { border-color: var(--amber); }
+    .stat:nth-child(4) { border-color: var(--ink); }
+    .stat-value { display: block; margin-bottom: 9px; font-size: 32px; }
+    .stat-label { color: var(--muted); font: 700 11px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .overview { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 30px; }
+    .overview-section { padding: 20px; background: var(--panel); border: 1px solid var(--line); }
+    .section-label { display: block; margin-bottom: 14px; color: var(--muted); font: 700 11px Arial, sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { padding: 7px 10px; background: #e1f0eb; color: var(--teal-dark); font: 700 12px Arial, sans-serif; }
+    .chip.empty { background: #f0eee8; color: var(--muted); }
+    .findings-title { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; }
+    .findings-title h3 { margin: 0; font-size: 25px; font-weight: 500; }
+    .findings-title span { color: var(--muted); font: 13px Arial, sans-serif; }
+    .finding-list { display: grid; gap: 10px; }
+    .finding { padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); }
+    .finding-top { display: flex; justify-content: space-between; gap: 14px; align-items: center; margin-bottom: 9px; }
+    .category { color: var(--teal); font: 700 11px Arial, sans-serif; letter-spacing: 1px; }
+    .technology { color: var(--amber); font: 700 13px Arial, sans-serif; }
+    .location { margin-bottom: 9px; color: var(--ink); font: 700 13px Arial, sans-serif; }
+    .evidence { margin: 0 0 8px; padding: 10px 12px; overflow-x: auto; background: #f1f4ef; color: #304c4c; font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; }
+    .explanation { margin: 0; color: var(--muted); font: 14px/1.45 Arial, sans-serif; }
+    .empty-state { padding: 36px; background: var(--panel); border: 1px solid var(--line); color: var(--muted); font: 15px Arial, sans-serif; }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 26px, 1180px); padding-top: 26px; }
+      .masthead, .results-header { display: block; }
+      .status { margin-top: 24px; }
+      .scan-panel, .overview { grid-template-columns: 1fr; }
+      button { width: 100%; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .scanned-url { margin-top: 8px; }
+      h1 { font-size: 52px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div>
+        <div class="kicker">Signal / AI governance intelligence</div>
+        <h1>See where AI lives in a repository.</h1>
+        <p class="intro">Paste a public GitHub URL. The scanner clones it locally, finds AI-related evidence, and maps the signals into a review-ready profile.</p>
+      </div>
+      <div class="status">Local analysis</div>
+    </header>
+
+    <form class="scan-panel" id="scan-form">
+      <div>
+        <label for="repository-url">GitHub repository URL</label>
+        <input id="repository-url" name="repository_url" type="url" required placeholder="https://github.com/owner/repository" autocomplete="url">
+        <p class="hint">Public repositories work immediately. Private repositories require Git credentials configured for Git.</p>
+      </div>
+      <button id="scan-button" type="submit">Scan repository</button>
+    </form>
+    <div class="error" id="error-message" role="alert"></div>
+
+    <section class="results" id="results" aria-live="polite">
+      <div class="results-header">
+        <h2 id="result-title">Repository profile</h2>
+        <div class="scanned-url" id="scanned-url"></div>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="stat-value" id="uses-ai">—</span><span class="stat-label">AI detected</span></div>
+        <div class="stat"><span class="stat-value" id="provider-count">0</span><span class="stat-label">Providers</span></div>
+        <div class="stat"><span class="stat-value" id="model-count">0</span><span class="stat-label">Models</span></div>
+        <div class="stat"><span class="stat-value" id="finding-count">0</span><span class="stat-label">Evidence points</span></div>
+      </div>
+      <div class="overview">
+        <div class="overview-section"><span class="section-label">Detected providers</span><div class="chips" id="providers"></div></div>
+        <div class="overview-section"><span class="section-label">AI features</span><div class="chips" id="features"></div></div>
+      </div>
+      <div class="findings-title"><h3>Evidence register</h3><span id="finding-subtitle"></span></div>
+      <div class="finding-list" id="finding-list"></div>
+    </section>
+  </main>
+
+  <script>
+    const form = document.querySelector('#scan-form');
+    const input = document.querySelector('#repository-url');
+    const button = document.querySelector('#scan-button');
+    const errorMessage = document.querySelector('#error-message');
+    const results = document.querySelector('#results');
+
+    function setText(selector, value) { document.querySelector(selector).textContent = value; }
+
+    function renderChips(selector, values) {
+      const container = document.querySelector(selector);
+      container.replaceChildren();
+      if (!values.length) {
+        const empty = document.createElement('span');
+        empty.className = 'chip empty';
+        empty.textContent = 'None detected';
+        container.append(empty);
+        return;
+      }
+      values.forEach((value) => {
+        const chip = document.createElement('span');
+        chip.className = 'chip';
+        chip.textContent = value;
+        container.append(chip);
+      });
+    }
+
+    function renderFindings(findings) {
+      const list = document.querySelector('#finding-list');
+      list.replaceChildren();
+      if (!findings.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'No AI-related evidence was detected in the supported files.';
+        list.append(empty);
+        return;
+      }
+      findings.forEach((finding) => {
+        const item = document.createElement('article');
+        item.className = 'finding';
+        const top = document.createElement('div');
+        top.className = 'finding-top';
+        const category = document.createElement('span');
+        category.className = 'category';
+        category.textContent = finding.category;
+        const technology = document.createElement('span');
+        technology.className = 'technology';
+        technology.textContent = finding.detected_technology;
+        top.append(category, technology);
+        const location = document.createElement('div');
+        location.className = 'location';
+        location.textContent = `${finding.file_path}:${finding.line_number || '?'}`;
+        const evidence = document.createElement('pre');
+        evidence.className = 'evidence';
+        evidence.textContent = finding.evidence;
+        const explanation = document.createElement('p');
+        explanation.className = 'explanation';
+        explanation.textContent = finding.explanation;
+        item.append(top, location, evidence, explanation);
+        list.append(item);
+      });
+    }
+
+    function renderProfile(profile) {
+      setText('#uses-ai', profile.uses_ai ? 'YES' : 'NO');
+      setText('#provider-count', profile.providers.length);
+      setText('#model-count', profile.models.length);
+      setText('#finding-count', profile.findings.length);
+      setText('#scanned-url', profile.repository);
+      setText('#finding-subtitle', `${profile.findings.length} structured finding${profile.findings.length === 1 ? '' : 's'}`);
+      renderChips('#providers', profile.providers);
+      renderChips('#features', profile.ai_features);
+      renderFindings(profile.findings);
+      results.style.display = 'block';
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      errorMessage.style.display = 'none';
+      results.style.display = 'none';
+      button.disabled = true;
+      button.textContent = 'Scanning...';
+      try {
+        const response = await fetch('/api/scan', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ repository_url: input.value.trim() })
+        });
+        const payload = await response.json();
+        if (!response.ok) throw new Error(payload.error || 'The scan could not be completed.');
+        renderProfile(payload);
+      } catch (error) {
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = 'block';
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Scan repository';
+      }
+    });
+  </script>
+</body>
+</html>
