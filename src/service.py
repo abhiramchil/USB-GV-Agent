@@ -1,5 +1,6 @@
 """Application service shared by the CLI and web API."""
 
+from dataclasses import dataclass
 from pathlib import Path
 
 from ai_detector import detect_ai_usage
@@ -8,7 +9,7 @@ from models import RepositoryAIProfile
 from repo_loader import RepositoryError, clone_repository
 from runtime_config import get_config
 from scanner import scan_repository
-from vector_store import index_profile
+from vector_store import index_profile_with_ids
 
 
 def scan_repository_url(repository_url: str) -> RepositoryAIProfile:
@@ -20,10 +21,25 @@ def scan_repository_url(repository_url: str) -> RepositoryAIProfile:
         return detect_ai_usage(files, repository_url)
 
 
-def scan_and_index_repository(repository_url: str) -> tuple[RepositoryAIProfile, int]:
-    """Scan a repository, embed its findings locally, and persist them in pgvector."""
+@dataclass(frozen=True)
+class IndexedScan:
+    """A scanned profile plus where its findings were stored."""
+
+    profile: RepositoryAIProfile
+    scan_id: str
+    finding_ids: list[int]
+
+
+def scan_and_index(repository_url: str) -> IndexedScan:
+    """Scan a repository, embed its findings locally, and persist them under a new scan_id."""
     profile = scan_repository_url(repository_url)
     config = get_config()
     embeddings = embed_findings(profile.findings, config)  # one batched local call set
-    indexed_count = index_profile(profile, embeddings, config)
-    return profile, indexed_count
+    result = index_profile_with_ids(profile, embeddings, config)
+    return IndexedScan(profile=profile, scan_id=result.scan_id, finding_ids=result.finding_ids)
+
+
+def scan_and_index_repository(repository_url: str) -> tuple[RepositoryAIProfile, int]:
+    """Scan and index a repository, returning the profile and the number of stored findings."""
+    indexed = scan_and_index(repository_url)
+    return indexed.profile, len(indexed.finding_ids)

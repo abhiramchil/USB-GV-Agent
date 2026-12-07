@@ -20,6 +20,7 @@ The current result should be understood as an evidence profile, not a final stat
 - `src/web/index.html` provides the browser interface for entering any accessible GitHub repository URL and reviewing the scan results.
 - `src/runtime_config.py` reads `DATABASE_URL` from the environment or `.env`; no credentials are accepted from the browser.
 - `src/policy_ingestion.py` validates the fictional policy dataset in `data/governance_policies.json`, chunks it by section, embeds the chunks with the shared local model, and idempotently stores them in `governance_policies` (384-dimension vectors, HNSW cosine index). It does not import any scanner module.
+- `src/policy_retrieval.py` and `src/context_augmentation.py` retrieve top-K policy chunks for a stored finding (pgvector cosine distance, diversified, scoped by `scan_id`) and package finding evidence, detection metadata and cited policy text as JSON for a later LLM step. `src/evaluate_retrieval.py` measures retrieval quality. Findings are now stored with a `scan_id`, and `POST /api/scan-index` returns it.
 - `src/embeddings.py` converts structured findings into 384-dimensional local Sentence Transformers (`all-MiniLM-L6-v2`) embeddings, in batches, with the model cached per process.
 - `src/vector_store.py` creates the pgvector table and persists finding metadata plus vectors.
 - `src/ai_classifier.py` loads the local joblib classifier and assigns confidence tiers (reject below 0.50, low confidence 0.50 to below 0.75, high confidence 0.75+) and caches the loaded model per process.
@@ -70,10 +71,14 @@ Repository URL
 	-> structured finding text
 	-> local Sentence Transformers embeddings (all-MiniLM-L6-v2, 384-dim, batched)
 	-> PostgreSQL + pgvector
-	-> future policy retrieval layer
+	-> policy retrieval (pgvector cosine) + context augmentation
+	-> optional Claude governance assessment (redacted evidence, citation-validated)
+	-> repository-level JSON governance report
 ```
 
-Policies are ingested separately, ahead of any scan, with `python src/policy_ingestion.py` (see the README). The scanner does not yet match findings to policies, perform retrieval-augmented generation, or make compliance decisions (PASS/WARNING/FAIL).
+Policies are ingested separately, ahead of any scan, with `python src/policy_ingestion.py` (see the README). Retrieved policies are relevance matches only (see the README). Scanning and indexing never call an LLM.
+
+**Phase 5 (LLM governance assessment).** `src/governance_assessment.py` sends each finding's redacted evidence and retrieved policies to Claude (default `claude-haiku-5-5`, structured JSON output) and returns an advisory assessment with status `COMPLIANT` / `POTENTIAL_VIOLATION` / `INSUFFICIENT_EVIDENCE`, severity, citations, remediation text and a human-verification flag. It is a separate, opt-in step (the `Run Governance Assessment` button, `POST /api/scans/<id>/assessment`, or the CLI). Key decisions: similarity and classifier confidence are not sent as compliance signals; code-level guardrails (citation validation, exact-quote evidence, import-only cannot be a violation, severity ceiling, forced human verification for low confidence) back up the prompt; failures become per-finding records; a token budget and findings cap bound cost; the server clamps request limits and allows one run at a time. It never edits repository code, uses only fictional demo policies, and MCP is still not implemented. See the README for details.
 
 The ML layer can be retrained with `python src/train_ai_classifier.py`. After deduplicating the training data, the held-out split gives 0.982 accuracy, 1.000 precision, 0.963 recall, and 0.981 F1 at the 0.50 threshold, and 0.589 accuracy, 1.000 precision, 0.148 recall, and 0.258 F1 at the 0.75 high-confidence threshold (most true positives score in the 0.50 to 0.75 manual-verification band). These metrics describe the included training examples and should not be treated as production accuracy without a larger labeled repository corpus.
 

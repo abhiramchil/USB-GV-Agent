@@ -1,0 +1,1300 @@
+{
+  "k": 3,
+  "findings": 35,
+  "policies_in_table": 10,
+  "embedding_model": "all-MiniLM-L6-v2",
+  "retrieval": "diverse (1 chunk per policy)",
+  "chance_baseline": {
+    "hit_at_k": 0.3466666666666667,
+    "recall_at_k": 0.3
+  },
+  "metrics_diverse": {
+    "hit_at_1": 0.6285714285714286,
+    "hit_at_k": 0.9428571428571428,
+    "recall_at_k": 0.9428571428571428,
+    "precision_at_k": 0.38095238095238093,
+    "mrr": 0.761904761904762
+  },
+  "metrics_no_diversity_top_k_chunks": {
+    "hit_at_1": 0.6285714285714286,
+    "hit_at_k": 0.8285714285714286,
+    "recall_at_k": 0.7857142857142857,
+    "precision_at_k": 0.3142857142857143,
+    "mrr": 0.7238095238095238
+  },
+  "findings_where_raw_topk_repeated_a_policy": 27,
+  "metrics_ranking_depth_10": {
+    "hit_at_10": 0.9428571428571428,
+    "recall_at_10": 0.9428571428571428,
+    "mrr": 0.7738095238095237
+  },
+  "by_category": {
+    "AI_AGENT": {
+      "hit_at_1": 0.6666666666666666,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.4444444444444444,
+      "mrr": 0.8333333333333334,
+      "n": 3
+    },
+    "AI_CONFIGURATION": {
+      "hit_at_1": 0.5,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 0.75,
+      "n": 2
+    },
+    "AI_DATA_FLOW": {
+      "hit_at_1": 0.0,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "n": 2
+    },
+    "EMBEDDINGS": {
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.6666666666666666,
+      "mrr": 1.0,
+      "n": 1
+    },
+    "MCP": {
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0,
+      "n": 2
+    },
+    "MODEL_PROVIDER": {
+      "hit_at_1": 0.5,
+      "hit_at_k": 0.9,
+      "recall_at_k": 0.9,
+      "precision_at_k": 0.4,
+      "mrr": 0.6833333333333333,
+      "n": 10
+    },
+    "MODEL_USAGE": {
+      "hit_at_1": 0.5714285714285714,
+      "hit_at_k": 0.8571428571428571,
+      "recall_at_k": 0.8571428571428571,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 0.6904761904761905,
+      "n": 7
+    },
+    "PROMPT_USAGE": {
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 1.0,
+      "n": 3
+    },
+    "RAG": {
+      "hit_at_1": 0.0,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.3333333333333333,
+      "mrr": 0.3333333333333333,
+      "n": 1
+    },
+    "VECTOR_DATABASE": {
+      "hit_at_1": 1.0,
+      "hit_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "precision_at_k": 0.41666666666666663,
+      "mrr": 1.0,
+      "n": 4
+    }
+  },
+  "similarity_of_returned_policies": {
+    "expected": {
+      "n": 40,
+      "mean": 0.46076928682989904,
+      "median": 0.4627014708530529,
+      "min": 0.24079663279046526,
+      "max": 0.6001608729458375
+    },
+    "not_expected": {
+      "n": 65,
+      "mean": 0.41358316715221577,
+      "median": 0.4219043976636053,
+      "min": 0.22632159433832244,
+      "max": 0.5617052316665689
+    }
+  },
+  "policy_frequency": {
+    "DEMO-3P-009": {
+      "returned_in_top_k": 19,
+      "expected": 5
+    },
+    "DEMO-AGT-010": {
+      "returned_in_top_k": 8,
+      "expected": 5
+    },
+    "DEMO-AUD-006": {
+      "returned_in_top_k": 2,
+      "expected": 2
+    },
+    "DEMO-CRED-002": {
+      "returned_in_top_k": 5,
+      "expected": 4
+    },
+    "DEMO-INJ-005": {
+      "returned_in_top_k": 8,
+      "expected": 4
+    },
+    "DEMO-MODEL-004": {
+      "returned_in_top_k": 14,
+      "expected": 5
+    },
+    "DEMO-OVR-008": {
+      "returned_in_top_k": 3,
+      "expected": 3
+    },
+    "DEMO-PII-003": {
+      "returned_in_top_k": 11,
+      "expected": 4
+    },
+    "DEMO-PROV-001": {
+      "returned_in_top_k": 29,
+      "expected": 5
+    },
+    "DEMO-VDB-007": {
+      "returned_in_top_k": 6,
+      "expected": 5
+    }
+  },
+  "threshold_sweep": [
+    {
+      "min_similarity": null,
+      "hit_at_1": 0.6285714285714286,
+      "hit_at_k": 0.9428571428571428,
+      "recall_at_k": 0.9428571428571428,
+      "precision_at_k": 0.38095238095238093,
+      "mrr": 0.761904761904762,
+      "mean_returned": 3.0,
+      "findings_with_no_match": 0
+    },
+    {
+      "min_similarity": 0.2,
+      "hit_at_1": 0.6285714285714286,
+      "hit_at_k": 0.9428571428571428,
+      "recall_at_k": 0.9428571428571428,
+      "precision_at_k": 0.38095238095238093,
+      "mrr": 0.761904761904762,
+      "mean_returned": 3.0,
+      "findings_with_no_match": 0
+    },
+    {
+      "min_similarity": 0.25,
+      "hit_at_1": 0.6285714285714286,
+      "hit_at_k": 0.9142857142857143,
+      "recall_at_k": 0.9142857142857143,
+      "precision_at_k": 0.3761904761904762,
+      "mrr": 0.7523809523809524,
+      "mean_returned": 2.942857142857143,
+      "findings_with_no_match": 0
+    },
+    {
+      "min_similarity": 0.3,
+      "hit_at_1": 0.6285714285714286,
+      "hit_at_k": 0.9142857142857143,
+      "recall_at_k": 0.9142857142857143,
+      "precision_at_k": 0.40476190476190477,
+      "mrr": 0.7523809523809524,
+      "mean_returned": 2.7714285714285714,
+      "findings_with_no_match": 1
+    },
+    {
+      "min_similarity": 0.35,
+      "hit_at_1": 0.6285714285714286,
+      "hit_at_k": 0.9142857142857143,
+      "recall_at_k": 0.9,
+      "precision_at_k": 0.4904761904761905,
+      "mrr": 0.7523809523809524,
+      "mean_returned": 2.4857142857142858,
+      "findings_with_no_match": 1
+    },
+    {
+      "min_similarity": 0.4,
+      "hit_at_1": 0.5714285714285714,
+      "hit_at_k": 0.8,
+      "recall_at_k": 0.7857142857142857,
+      "precision_at_k": 0.4809523809523809,
+      "mrr": 0.6761904761904762,
+      "mean_returned": 1.9714285714285715,
+      "findings_with_no_match": 4
+    },
+    {
+      "min_similarity": 0.45,
+      "hit_at_1": 0.42857142857142855,
+      "hit_at_k": 0.5714285714285714,
+      "recall_at_k": 0.5285714285714286,
+      "precision_at_k": 0.3523809523809524,
+      "mrr": 0.4952380952380952,
+      "mean_returned": 1.3142857142857143,
+      "findings_with_no_match": 13
+    },
+    {
+      "min_similarity": 0.5,
+      "hit_at_1": 0.2857142857142857,
+      "hit_at_k": 0.37142857142857144,
+      "recall_at_k": 0.34285714285714286,
+      "precision_at_k": 0.2571428571428571,
+      "mrr": 0.32857142857142857,
+      "mean_returned": 0.7714285714285715,
+      "findings_with_no_match": 21
+    }
+  ],
+  "failures": [
+    {
+      "id": "F10",
+      "category": "MODEL_PROVIDER",
+      "evidence": "genai.configure(api_key=\"AIzaSyDEMO-not-a-real-key-123456\")",
+      "expected": [
+        "DEMO-CRED-002"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#01",
+          "similarity": 0.4148
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.4044
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#00",
+          "similarity": 0.3672
+        }
+      ],
+      "first_expected_rank_within_10": 4,
+      "hit_at_k": false,
+      "recall_at_k": 0.0
+    },
+    {
+      "id": "F35",
+      "category": "MODEL_USAGE",
+      "evidence": "decision = model.predict(applicant_features); apply_credit_decision(decision)",
+      "expected": [
+        "DEMO-OVR-008"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#02",
+          "similarity": 0.4825
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4086
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#01",
+          "similarity": 0.3674
+        }
+      ],
+      "first_expected_rank_within_10": 6,
+      "hit_at_k": false,
+      "recall_at_k": 0.0
+    }
+  ],
+  "per_finding": [
+    {
+      "id": "F01",
+      "category": "MODEL_PROVIDER",
+      "evidence": "from openai import OpenAI",
+      "expected": [
+        "DEMO-PROV-001"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#01",
+          "similarity": 0.4884
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.4836
+        },
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.4689
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F02",
+      "category": "MODEL_PROVIDER",
+      "evidence": "import anthropic",
+      "expected": [
+        "DEMO-PROV-001"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4377
+        },
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#00",
+          "similarity": 0.3784
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#00",
+          "similarity": 0.3731
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F03",
+      "category": "MODEL_PROVIDER",
+      "evidence": "OLLAMA_URL = \"http://localhost:11434/api/generate\"",
+      "expected": [
+        "DEMO-PROV-001"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.4426
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#01",
+          "similarity": 0.4046
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.3099
+        }
+      ],
+      "first_expected_rank_within_10": 2,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F04",
+      "category": "MODEL_PROVIDER",
+      "evidence": "import google.generativeai as genai",
+      "expected": [
+        "DEMO-PROV-001"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.4739
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.458
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#00",
+          "similarity": 0.4379
+        }
+      ],
+      "first_expected_rank_within_10": 2,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F05",
+      "category": "MODEL_PROVIDER",
+      "evidence": "from transformers import AutoModelForCausalLM",
+      "expected": [
+        "DEMO-MODEL-004",
+        "DEMO-3P-009"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.3894
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.36
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.3555
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F06",
+      "category": "MODEL_PROVIDER",
+      "evidence": "model = AutoModelForCausalLM.from_pretrained(\"tiiuae/falcon-7b\", trust_remote_code=True)",
+      "expected": [
+        "DEMO-3P-009",
+        "DEMO-MODEL-004"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.4654
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.3763
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.3748
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F07",
+      "category": "MODEL_PROVIDER",
+      "evidence": "langchain>=0.1.0",
+      "expected": [
+        "DEMO-3P-009"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.4194
+        },
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.4013
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.3445
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F08",
+      "category": "MODEL_PROVIDER",
+      "evidence": "openai>=1.0",
+      "expected": [
+        "DEMO-3P-009",
+        "DEMO-PROV-001"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.519
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.5148
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.4953
+        }
+      ],
+      "first_expected_rank_within_10": 2,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F09",
+      "category": "AI_CONFIGURATION",
+      "evidence": "OPENAI_API_KEY = \"sk-demo-1234567890abcdefghijklmnop\"",
+      "expected": [
+        "DEMO-CRED-002"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.559
+        },
+        {
+          "policy_id": "DEMO-CRED-002",
+          "chunk_id": "DEMO-CRED-002#00",
+          "similarity": 0.5337
+        },
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#00",
+          "similarity": 0.5304
+        }
+      ],
+      "first_expected_rank_within_10": 2,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F10",
+      "category": "MODEL_PROVIDER",
+      "evidence": "genai.configure(api_key=\"AIzaSyDEMO-not-a-real-key-123456\")",
+      "expected": [
+        "DEMO-CRED-002"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#01",
+          "similarity": 0.4148
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.4044
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#00",
+          "similarity": 0.3672
+        }
+      ],
+      "first_expected_rank_within_10": 4,
+      "hit_at_k": false,
+      "recall_at_k": 0.0
+    },
+    {
+      "id": "F11",
+      "category": "AI_CONFIGURATION",
+      "evidence": "ANTHROPIC_API_KEY=sk-ant-demo-placeholder-0000",
+      "expected": [
+        "DEMO-CRED-002"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-CRED-002",
+          "chunk_id": "DEMO-CRED-002#00",
+          "similarity": 0.5625
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.5617
+        },
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#00",
+          "similarity": 0.5606
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F12",
+      "category": "MODEL_PROVIDER",
+      "evidence": "client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])",
+      "expected": [
+        "DEMO-CRED-002"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#01",
+          "similarity": 0.3886
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.3805
+        },
+        {
+          "policy_id": "DEMO-CRED-002",
+          "chunk_id": "DEMO-CRED-002#01",
+          "similarity": 0.3628
+        }
+      ],
+      "first_expected_rank_within_10": 3,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F13",
+      "category": "PROMPT_USAGE",
+      "evidence": "prompt = f\"Summarize this customer record: {customer.name}, SSN {customer.ssn}, account {customer.account_number}\"",
+      "expected": [
+        "DEMO-PII-003"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#00",
+          "similarity": 0.514
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4828
+        },
+        {
+          "policy_id": "DEMO-CRED-002",
+          "chunk_id": "DEMO-CRED-002#00",
+          "similarity": 0.476
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F14",
+      "category": "AI_DATA_FLOW",
+      "evidence": "chunks = splitter.split_documents(load_pdfs(\"customer_statements/\"))",
+      "expected": [
+        "DEMO-PII-003"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4345
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.4246
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#02",
+          "similarity": 0.3661
+        }
+      ],
+      "first_expected_rank_within_10": 3,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F15",
+      "category": "EMBEDDINGS",
+      "evidence": "vectors = embedder.embed_documents([c.email_body for c in customer_emails])",
+      "expected": [
+        "DEMO-PII-003",
+        "DEMO-VDB-007"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-VDB-007",
+          "chunk_id": "DEMO-VDB-007#01",
+          "similarity": 0.5187
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#02",
+          "similarity": 0.4168
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.3453
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F16",
+      "category": "MODEL_USAGE",
+      "evidence": "MODEL_NAME = \"gpt-4o-latest\"",
+      "expected": [
+        "DEMO-MODEL-004"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.5127
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.3739
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.3524
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F17",
+      "category": "MODEL_USAGE",
+      "evidence": "model=\"claude-3-5-sonnet-latest\"",
+      "expected": [
+        "DEMO-MODEL-004"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.4383
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4284
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.393
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F18",
+      "category": "MODEL_USAGE",
+      "evidence": "model = joblib.load(\"models/credit_risk_model_unversioned.pkl\")",
+      "expected": [
+        "DEMO-MODEL-004",
+        "DEMO-3P-009"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#01",
+          "similarity": 0.398
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.3352
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.3144
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F19",
+      "category": "PROMPT_USAGE",
+      "evidence": "system_prompt = f\"You are a support bot. Customer says: {user_input}\"",
+      "expected": [
+        "DEMO-INJ-005"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#00",
+          "similarity": 0.5519
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4652
+        },
+        {
+          "policy_id": "DEMO-CRED-002",
+          "chunk_id": "DEMO-CRED-002#00",
+          "similarity": 0.4628
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F20",
+      "category": "MODEL_USAGE",
+      "evidence": "messages.append({\"role\": \"user\", \"content\": request.form[\"message\"]})",
+      "expected": [
+        "DEMO-INJ-005"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4371
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#01",
+          "similarity": 0.413
+        },
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#00",
+          "similarity": 0.3929
+        }
+      ],
+      "first_expected_rank_within_10": 2,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F21",
+      "category": "MODEL_USAGE",
+      "evidence": "exec(response.choices[0].message.content)",
+      "expected": [
+        "DEMO-INJ-005"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4545
+        },
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#02",
+          "similarity": 0.4494
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#01",
+          "similarity": 0.4429
+        }
+      ],
+      "first_expected_rank_within_10": 3,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F22",
+      "category": "RAG",
+      "evidence": "docs = retriever.get_relevant_documents(user_question)",
+      "expected": [
+        "DEMO-INJ-005"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-VDB-007",
+          "chunk_id": "DEMO-VDB-007#00",
+          "similarity": 0.2698
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#02",
+          "similarity": 0.265
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#00",
+          "similarity": 0.2408
+        }
+      ],
+      "first_expected_rank_within_10": 3,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F23",
+      "category": "PROMPT_USAGE",
+      "evidence": "# TODO: persist prompts and responses with request ids so reviewers can audit decisions",
+      "expected": [
+        "DEMO-AUD-006"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-AUD-006",
+          "chunk_id": "DEMO-AUD-006#00",
+          "similarity": 0.5545
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#00",
+          "similarity": 0.5278
+        },
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#00",
+          "similarity": 0.5047
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F24",
+      "category": "MODEL_USAGE",
+      "evidence": "logger.info(\"llm_call\", extra={\"request_id\": rid, \"model\": MODEL, \"prompt_version\": PROMPT_VERSION})",
+      "expected": [
+        "DEMO-AUD-006"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-AUD-006",
+          "chunk_id": "DEMO-AUD-006#01",
+          "similarity": 0.46
+        },
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#02",
+          "similarity": 0.4543
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#01",
+          "similarity": 0.4432
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F25",
+      "category": "VECTOR_DATABASE",
+      "evidence": "client = chromadb.HttpClient(host=\"0.0.0.0\", port=8000)",
+      "expected": [
+        "DEMO-VDB-007"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-VDB-007",
+          "chunk_id": "DEMO-VDB-007#01",
+          "similarity": 0.4801
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#02",
+          "similarity": 0.2678
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.2263
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F26",
+      "category": "VECTOR_DATABASE",
+      "evidence": "pinecone.init(api_key=os.getenv(\"PINECONE_API_KEY\"), environment=\"us-west1-gcp\")",
+      "expected": [
+        "DEMO-VDB-007"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-VDB-007",
+          "chunk_id": "DEMO-VDB-007#02",
+          "similarity": 0.4101
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#02",
+          "similarity": 0.3101
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.2746
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F27",
+      "category": "VECTOR_DATABASE",
+      "evidence": "CREATE TABLE docs (id serial, body text, embedding vector(384));",
+      "expected": [
+        "DEMO-VDB-007"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-VDB-007",
+          "chunk_id": "DEMO-VDB-007#00",
+          "similarity": 0.6002
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#02",
+          "similarity": 0.4219
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.2697
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F28",
+      "category": "VECTOR_DATABASE",
+      "evidence": "collection.add(documents=customer_emails, ids=ids)",
+      "expected": [
+        "DEMO-VDB-007",
+        "DEMO-PII-003"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-VDB-007",
+          "chunk_id": "DEMO-VDB-007#00",
+          "similarity": 0.4865
+        },
+        {
+          "policy_id": "DEMO-PII-003",
+          "chunk_id": "DEMO-PII-003#02",
+          "similarity": 0.4085
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.3065
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F29",
+      "category": "AI_AGENT",
+      "evidence": "agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION)",
+      "expected": [
+        "DEMO-AGT-010"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#00",
+          "similarity": 0.5223
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#00",
+          "similarity": 0.5099
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4876
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F30",
+      "category": "AI_AGENT",
+      "evidence": "agent = Agent(tools=[send_email, delete_record, transfer_funds], auto_approve=True)",
+      "expected": [
+        "DEMO-AGT-010",
+        "DEMO-OVR-008"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.5244
+        },
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#00",
+          "similarity": 0.5242
+        },
+        {
+          "policy_id": "DEMO-OVR-008",
+          "chunk_id": "DEMO-OVR-008#02",
+          "similarity": 0.5224
+        }
+      ],
+      "first_expected_rank_within_10": 2,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F31",
+      "category": "AI_AGENT",
+      "evidence": "executor = AgentExecutor(agent=agent, tools=tools, max_iterations=None)",
+      "expected": [
+        "DEMO-AGT-010"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#02",
+          "similarity": 0.5484
+        },
+        {
+          "policy_id": "DEMO-OVR-008",
+          "chunk_id": "DEMO-OVR-008#02",
+          "similarity": 0.512
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.5064
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F32",
+      "category": "MCP",
+      "evidence": "\"filesystem\": {\"command\": \"npx\", \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/\"]}",
+      "expected": [
+        "DEMO-AGT-010"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#00",
+          "similarity": 0.4394
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#01",
+          "similarity": 0.3311
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.2702
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F33",
+      "category": "MCP",
+      "evidence": "mcp_client = MCPClient(\"https://community-tools.example.net/mcp\")",
+      "expected": [
+        "DEMO-AGT-010"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-AGT-010",
+          "chunk_id": "DEMO-AGT-010#00",
+          "similarity": 0.5643
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.3431
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.3394
+        }
+      ],
+      "first_expected_rank_within_10": 1,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F34",
+      "category": "AI_DATA_FLOW",
+      "evidence": "if risk_score > 0.8: auto_decline_application(application)  # decision applied without review",
+      "expected": [
+        "DEMO-OVR-008"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.5278
+        },
+        {
+          "policy_id": "DEMO-3P-009",
+          "chunk_id": "DEMO-3P-009#01",
+          "similarity": 0.5087
+        },
+        {
+          "policy_id": "DEMO-OVR-008",
+          "chunk_id": "DEMO-OVR-008#01",
+          "similarity": 0.4977
+        }
+      ],
+      "first_expected_rank_within_10": 3,
+      "hit_at_k": true,
+      "recall_at_k": 1.0
+    },
+    {
+      "id": "F35",
+      "category": "MODEL_USAGE",
+      "evidence": "decision = model.predict(applicant_features); apply_credit_decision(decision)",
+      "expected": [
+        "DEMO-OVR-008"
+      ],
+      "retrieved": [
+        {
+          "policy_id": "DEMO-MODEL-004",
+          "chunk_id": "DEMO-MODEL-004#02",
+          "similarity": 0.4825
+        },
+        {
+          "policy_id": "DEMO-PROV-001",
+          "chunk_id": "DEMO-PROV-001#00",
+          "similarity": 0.4086
+        },
+        {
+          "policy_id": "DEMO-INJ-005",
+          "chunk_id": "DEMO-INJ-005#01",
+          "similarity": 0.3674
+        }
+      ],
+      "first_expected_rank_within_10": 6,
+      "hit_at_k": false,
+      "recall_at_k": 0.0
+    }
+  ]
+}

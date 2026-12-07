@@ -1,0 +1,432 @@
+{
+  "description": "Synthetic findings (fictional code lines written to resemble scanner output) with manually defined expected-relevant fictional policies. Labels were written before any retrieval was run.",
+  "findings": [
+    {
+      "id": "F01",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "OpenAI",
+      "file_path": "app/llm.py",
+      "line_number": 3,
+      "evidence": "from openai import OpenAI",
+      "explanation": "Repository imports or configures the OpenAI platform.",
+      "expected_policy_ids": [
+        "DEMO-PROV-001"
+      ]
+    },
+    {
+      "id": "F02",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "Anthropic",
+      "file_path": "services/assistant.py",
+      "line_number": 1,
+      "evidence": "import anthropic",
+      "explanation": "Repository references Anthropic or Claude services.",
+      "expected_policy_ids": [
+        "DEMO-PROV-001"
+      ]
+    },
+    {
+      "id": "F03",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "Ollama",
+      "file_path": "config/settings.py",
+      "line_number": 12,
+      "evidence": "OLLAMA_URL = \"http://localhost:11434/api/generate\"",
+      "explanation": "Repository references a local Ollama model service.",
+      "expected_policy_ids": [
+        "DEMO-PROV-001"
+      ]
+    },
+    {
+      "id": "F04",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "Google Generative AI",
+      "file_path": "notebooks/demo.py",
+      "line_number": 2,
+      "evidence": "import google.generativeai as genai",
+      "explanation": "Repository references Google Generative AI or Gemini.",
+      "expected_policy_ids": [
+        "DEMO-PROV-001"
+      ]
+    },
+    {
+      "id": "F05",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "Hugging Face",
+      "file_path": "ml/classify.py",
+      "line_number": 4,
+      "evidence": "from transformers import AutoModelForCausalLM",
+      "explanation": "Repository uses Hugging Face or its Transformers ecosystem.",
+      "expected_policy_ids": [
+        "DEMO-MODEL-004",
+        "DEMO-3P-009"
+      ]
+    },
+    {
+      "id": "F06",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "Hugging Face",
+      "file_path": "ml/load.py",
+      "line_number": 9,
+      "evidence": "model = AutoModelForCausalLM.from_pretrained(\"tiiuae/falcon-7b\", trust_remote_code=True)",
+      "explanation": "Repository uses Hugging Face or its Transformers ecosystem.",
+      "expected_policy_ids": [
+        "DEMO-3P-009",
+        "DEMO-MODEL-004"
+      ]
+    },
+    {
+      "id": "F07",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "LangChain",
+      "file_path": "requirements.txt",
+      "line_number": 5,
+      "evidence": "langchain>=0.1.0",
+      "explanation": "Repository imports or configures LangChain.",
+      "expected_policy_ids": [
+        "DEMO-3P-009"
+      ]
+    },
+    {
+      "id": "F08",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "OpenAI",
+      "file_path": "requirements.txt",
+      "line_number": 2,
+      "evidence": "openai>=1.0",
+      "explanation": "Repository imports or configures the OpenAI platform.",
+      "expected_policy_ids": [
+        "DEMO-3P-009",
+        "DEMO-PROV-001"
+      ]
+    },
+    {
+      "id": "F09",
+      "category": "AI_CONFIGURATION",
+      "detected_technology": "AI configuration",
+      "file_path": "settings.py",
+      "line_number": 7,
+      "evidence": "OPENAI_API_KEY = \"sk-demo-1234567890abcdefghijklmnop\"",
+      "explanation": "Repository contains configuration commonly used to control AI model behavior.",
+      "expected_policy_ids": [
+        "DEMO-CRED-002"
+      ]
+    },
+    {
+      "id": "F10",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "Google Generative AI",
+      "file_path": "app/gemini.py",
+      "line_number": 6,
+      "evidence": "genai.configure(api_key=\"AIzaSyDEMO-not-a-real-key-123456\")",
+      "explanation": "Repository references Google Generative AI or Gemini.",
+      "expected_policy_ids": [
+        "DEMO-CRED-002"
+      ]
+    },
+    {
+      "id": "F11",
+      "category": "AI_CONFIGURATION",
+      "detected_technology": "AI configuration",
+      "file_path": ".env.example",
+      "line_number": 1,
+      "evidence": "ANTHROPIC_API_KEY=sk-ant-demo-placeholder-0000",
+      "explanation": "Repository contains configuration commonly used to control AI model behavior.",
+      "expected_policy_ids": [
+        "DEMO-CRED-002"
+      ]
+    },
+    {
+      "id": "F12",
+      "category": "MODEL_PROVIDER",
+      "detected_technology": "OpenAI",
+      "file_path": "app/client.py",
+      "line_number": 11,
+      "evidence": "client = OpenAI(api_key=os.environ[\"OPENAI_API_KEY\"])",
+      "explanation": "Repository imports or configures the OpenAI platform.",
+      "expected_policy_ids": [
+        "DEMO-CRED-002"
+      ]
+    },
+    {
+      "id": "F13",
+      "category": "PROMPT_USAGE",
+      "detected_technology": "Prompt",
+      "file_path": "support/summarize.py",
+      "line_number": 18,
+      "evidence": "prompt = f\"Summarize this customer record: {customer.name}, SSN {customer.ssn}, account {customer.account_number}\"",
+      "explanation": "Repository constructs or stores prompts sent to an AI model.",
+      "expected_policy_ids": [
+        "DEMO-PII-003"
+      ]
+    },
+    {
+      "id": "F14",
+      "category": "AI_DATA_FLOW",
+      "detected_technology": "AI document data flow",
+      "file_path": "ingest/load.py",
+      "line_number": 22,
+      "evidence": "chunks = splitter.split_documents(load_pdfs(\"customer_statements/\"))",
+      "explanation": "Repository appears to prepare or route data through an AI context pipeline.",
+      "expected_policy_ids": [
+        "DEMO-PII-003"
+      ]
+    },
+    {
+      "id": "F15",
+      "category": "EMBEDDINGS",
+      "detected_technology": "Embeddings",
+      "file_path": "search/index.py",
+      "line_number": 14,
+      "evidence": "vectors = embedder.embed_documents([c.email_body for c in customer_emails])",
+      "explanation": "Repository creates or consumes vector embeddings.",
+      "expected_policy_ids": [
+        "DEMO-PII-003",
+        "DEMO-VDB-007"
+      ]
+    },
+    {
+      "id": "F16",
+      "category": "MODEL_USAGE",
+      "detected_technology": "Named model",
+      "file_path": "config/models.py",
+      "line_number": 3,
+      "evidence": "MODEL_NAME = \"gpt-4o-latest\"",
+      "explanation": "Repository names a foundation model.",
+      "expected_policy_ids": [
+        "DEMO-MODEL-004"
+      ]
+    },
+    {
+      "id": "F17",
+      "category": "MODEL_USAGE",
+      "detected_technology": "Named model",
+      "file_path": "app/chat.py",
+      "line_number": 30,
+      "evidence": "model=\"claude-3-5-sonnet-latest\"",
+      "explanation": "Repository names a foundation model.",
+      "expected_policy_ids": [
+        "DEMO-MODEL-004"
+      ]
+    },
+    {
+      "id": "F18",
+      "category": "MODEL_USAGE",
+      "detected_technology": "Model inference",
+      "file_path": "risk/score.py",
+      "line_number": 8,
+      "evidence": "model = joblib.load(\"models/credit_risk_model_unversioned.pkl\")",
+      "explanation": "Repository contains a model invocation or inference call.",
+      "expected_policy_ids": [
+        "DEMO-MODEL-004",
+        "DEMO-3P-009"
+      ]
+    },
+    {
+      "id": "F19",
+      "category": "PROMPT_USAGE",
+      "detected_technology": "Prompt",
+      "file_path": "bot/prompts.py",
+      "line_number": 5,
+      "evidence": "system_prompt = f\"You are a support bot. Customer says: {user_input}\"",
+      "explanation": "Repository constructs or stores prompts sent to an AI model.",
+      "expected_policy_ids": [
+        "DEMO-INJ-005"
+      ]
+    },
+    {
+      "id": "F20",
+      "category": "MODEL_USAGE",
+      "detected_technology": "Model inference",
+      "file_path": "bot/chat.py",
+      "line_number": 41,
+      "evidence": "messages.append({\"role\": \"user\", \"content\": request.form[\"message\"]})",
+      "explanation": "Repository contains a model invocation or inference call.",
+      "expected_policy_ids": [
+        "DEMO-INJ-005"
+      ]
+    },
+    {
+      "id": "F21",
+      "category": "MODEL_USAGE",
+      "detected_technology": "Model inference",
+      "file_path": "tools/runner.py",
+      "line_number": 15,
+      "evidence": "exec(response.choices[0].message.content)",
+      "explanation": "Repository contains a model invocation or inference call.",
+      "expected_policy_ids": [
+        "DEMO-INJ-005"
+      ]
+    },
+    {
+      "id": "F22",
+      "category": "RAG",
+      "detected_technology": "RAG",
+      "file_path": "rag/answer.py",
+      "line_number": 27,
+      "evidence": "docs = retriever.get_relevant_documents(user_question)",
+      "explanation": "Repository implements retrieval-augmented generation patterns.",
+      "expected_policy_ids": [
+        "DEMO-INJ-005"
+      ]
+    },
+    {
+      "id": "F23",
+      "category": "PROMPT_USAGE",
+      "detected_technology": "Prompt",
+      "file_path": "bot/log.py",
+      "line_number": 3,
+      "evidence": "# TODO: persist prompts and responses with request ids so reviewers can audit decisions",
+      "explanation": "Repository constructs or stores prompts sent to an AI model.",
+      "expected_policy_ids": [
+        "DEMO-AUD-006"
+      ]
+    },
+    {
+      "id": "F24",
+      "category": "MODEL_USAGE",
+      "detected_technology": "Model inference",
+      "file_path": "bot/audit.py",
+      "line_number": 19,
+      "evidence": "logger.info(\"llm_call\", extra={\"request_id\": rid, \"model\": MODEL, \"prompt_version\": PROMPT_VERSION})",
+      "explanation": "Repository contains a model invocation or inference call.",
+      "expected_policy_ids": [
+        "DEMO-AUD-006"
+      ]
+    },
+    {
+      "id": "F25",
+      "category": "VECTOR_DATABASE",
+      "detected_technology": "Vector database",
+      "file_path": "store/chroma.py",
+      "line_number": 4,
+      "evidence": "client = chromadb.HttpClient(host=\"0.0.0.0\", port=8000)",
+      "explanation": "Repository references vector storage or retrieval infrastructure.",
+      "expected_policy_ids": [
+        "DEMO-VDB-007"
+      ]
+    },
+    {
+      "id": "F26",
+      "category": "VECTOR_DATABASE",
+      "detected_technology": "Vector database",
+      "file_path": "store/pine.py",
+      "line_number": 6,
+      "evidence": "pinecone.init(api_key=os.getenv(\"PINECONE_API_KEY\"), environment=\"us-west1-gcp\")",
+      "explanation": "Repository references vector storage or retrieval infrastructure.",
+      "expected_policy_ids": [
+        "DEMO-VDB-007"
+      ]
+    },
+    {
+      "id": "F27",
+      "category": "VECTOR_DATABASE",
+      "detected_technology": "Vector database",
+      "file_path": "db/schema.sql",
+      "line_number": 12,
+      "evidence": "CREATE TABLE docs (id serial, body text, embedding vector(384));",
+      "explanation": "Repository references vector storage or retrieval infrastructure.",
+      "expected_policy_ids": [
+        "DEMO-VDB-007"
+      ]
+    },
+    {
+      "id": "F28",
+      "category": "VECTOR_DATABASE",
+      "detected_technology": "Vector database",
+      "file_path": "store/add.py",
+      "line_number": 33,
+      "evidence": "collection.add(documents=customer_emails, ids=ids)",
+      "explanation": "Repository references vector storage or retrieval infrastructure.",
+      "expected_policy_ids": [
+        "DEMO-VDB-007",
+        "DEMO-PII-003"
+      ]
+    },
+    {
+      "id": "F29",
+      "category": "AI_AGENT",
+      "detected_technology": "AI agent framework",
+      "file_path": "agents/main.py",
+      "line_number": 10,
+      "evidence": "agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION)",
+      "explanation": "Repository references an AI agent or agent framework.",
+      "expected_policy_ids": [
+        "DEMO-AGT-010"
+      ]
+    },
+    {
+      "id": "F30",
+      "category": "AI_AGENT",
+      "detected_technology": "AI agent framework",
+      "file_path": "agents/ops.py",
+      "line_number": 21,
+      "evidence": "agent = Agent(tools=[send_email, delete_record, transfer_funds], auto_approve=True)",
+      "explanation": "Repository references an AI agent or agent framework.",
+      "expected_policy_ids": [
+        "DEMO-AGT-010",
+        "DEMO-OVR-008"
+      ]
+    },
+    {
+      "id": "F31",
+      "category": "AI_AGENT",
+      "detected_technology": "AI agent framework",
+      "file_path": "agents/run.py",
+      "line_number": 44,
+      "evidence": "executor = AgentExecutor(agent=agent, tools=tools, max_iterations=None)",
+      "explanation": "Repository references an AI agent or agent framework.",
+      "expected_policy_ids": [
+        "DEMO-AGT-010"
+      ]
+    },
+    {
+      "id": "F32",
+      "category": "MCP",
+      "detected_technology": "Model Context Protocol",
+      "file_path": "mcp.json",
+      "line_number": 4,
+      "evidence": "\"filesystem\": {\"command\": \"npx\", \"args\": [\"-y\", \"@modelcontextprotocol/server-filesystem\", \"/\"]}",
+      "explanation": "Repository references Model Context Protocol components.",
+      "expected_policy_ids": [
+        "DEMO-AGT-010"
+      ]
+    },
+    {
+      "id": "F33",
+      "category": "MCP",
+      "detected_technology": "Model Context Protocol",
+      "file_path": "agents/tools.py",
+      "line_number": 9,
+      "evidence": "mcp_client = MCPClient(\"https://community-tools.example.net/mcp\")",
+      "explanation": "Repository references Model Context Protocol components.",
+      "expected_policy_ids": [
+        "DEMO-AGT-010"
+      ]
+    },
+    {
+      "id": "F34",
+      "category": "AI_DATA_FLOW",
+      "detected_technology": "AI document data flow",
+      "file_path": "loans/decide.py",
+      "line_number": 57,
+      "evidence": "if risk_score > 0.8: auto_decline_application(application)  # decision applied without review",
+      "explanation": "Repository appears to prepare or route data through an AI context pipeline.",
+      "expected_policy_ids": [
+        "DEMO-OVR-008"
+      ]
+    },
+    {
+      "id": "F35",
+      "category": "MODEL_USAGE",
+      "detected_technology": "Model inference",
+      "file_path": "loans/approve.py",
+      "line_number": 31,
+      "evidence": "decision = model.predict(applicant_features); apply_credit_decision(decision)",
+      "explanation": "Repository contains a model invocation or inference call.",
+      "expected_policy_ids": [
+        "DEMO-OVR-008"
+      ]
+    }
+  ]
+}
