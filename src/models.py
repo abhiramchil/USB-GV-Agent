@@ -18,6 +18,8 @@ class AIFinding:
     trigger_rule: Optional[str] = None
     classifier_confidence: Optional[float] = None
     classifier_status: Optional[str] = None
+    confidence_tier: Optional[str] = None  # HIGH_CONFIDENCE, LOW_CONFIDENCE or UNVALIDATED
+    requires_manual_verification: bool = False
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -34,7 +36,17 @@ class RepositoryAIProfile:
     ai_features: list[str] = field(default_factory=list)
     findings: list[AIFinding] = field(default_factory=list)
 
+    @property
+    def high_confidence_count(self) -> int:
+        return sum(1 for finding in self.findings if finding.confidence_tier == "HIGH_CONFIDENCE")
+
+    @property
+    def manual_verification_count(self) -> int:
+        return sum(1 for finding in self.findings if finding.requires_manual_verification)
+
     def to_dict(self) -> dict[str, Any]:
         result = asdict(self)
         result["findings"] = [finding.to_dict() for finding in self.findings]
+        result["high_confidence_count"] = self.high_confidence_count
+        result["manual_verification_count"] = self.manual_verification_count
         return result

@@ -1,0 +1,149 @@
+{
+  "dataset_name": "Fictional AI Governance Demonstration Policies",
+  "dataset_version": "1.0",
+  "fictional": true,
+  "disclaimer": "FICTIONAL DEMONSTRATION POLICIES. Every policy in this file was written for a software demonstration. They are NOT actual policies of U.S. Bank or of any real organization, do not reflect any real company's controls, and must not be used as compliance guidance.",
+  "policies": [
+    {
+      "policy_id": "DEMO-PROV-001",
+      "title": "Approved AI Model Providers",
+      "category": "APPROVED_PROVIDERS",
+      "version": "1.0",
+      "severity": "HIGH",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy limits which external and self-hosted AI model providers may process company data, so that every provider has been reviewed for security, privacy, residency and contractual protections.",
+        "Scope:\nApplies to every application, notebook, script and pipeline that sends prompts, documents, embeddings requests or fine-tuning data to a hosted large language model, embedding model or machine-learning inference API.",
+        "Requirements:\n1. Only providers on the Approved AI Provider Register may be called from production systems. The register lists the approved services, regions, data classifications and contract end dates.\n2. Calling an unregistered provider such as a new LLM API, a consumer chatbot or a personal account is prohibited for any non-public data.\n3. Providers must be accessed through the company's enterprise agreement or gateway. Personal API keys and consumer sign-ins are not permitted.\n4. Provider SDKs and endpoints must be pinned to approved regions and must not be changed to preview or experimental endpoints without review.",
+        "Exceptions:\nEvaluation of an unregistered provider is allowed only with synthetic or public data, in an isolated sandbox, for no more than 30 days, with written approval from the AI Governance Office."
+      ],
+      "remediation": "Replace direct calls to unregistered providers with an approved provider or the internal AI gateway. If a new provider is needed, submit a provider review request with the data classification, region and contract details before any production use."
+    },
+    {
+      "policy_id": "DEMO-CRED-002",
+      "title": "AI Credential and Secret Management",
+      "category": "CREDENTIALS",
+      "version": "1.2",
+      "severity": "CRITICAL",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy protects the API keys, tokens and connection strings used by AI systems, because leaked model-provider credentials can cause data exposure and uncontrolled spend.",
+        "Requirements:\n1. API keys, access tokens and database connection strings must never be committed to source control, notebooks, prompts, container images, logs or documentation. This includes keys embedded in example code and test fixtures.\n2. Secrets must be stored in the approved secrets manager and injected at runtime through environment variables or a mounted secret. Local development may use an untracked environment file that is excluded by the ignore rules.\n3. Each application must use its own scoped key. Keys shared between teams or reused across environments are prohibited.\n4. Keys must be rotated at least every 90 days and immediately when exposure is suspected. Secret scanning must run on every commit and block merges that contain a credential.",
+        "Incident handling:\nAny suspected credential exposure must be reported to the security operations team within one hour. The affected key must be revoked before the investigation continues, and usage logs for the key reviewed for unauthorized calls."
+      ],
+      "remediation": "Remove the hard-coded credential from the repository and its history, revoke and rotate the key, and load it from the secrets manager or an environment variable instead. Add secret scanning to the CI pipeline."
+    },
+    {
+      "policy_id": "DEMO-PII-003",
+      "title": "Personal Data in AI Prompts and Training",
+      "category": "PII",
+      "version": "2.0",
+      "severity": "CRITICAL",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy prevents personally identifiable information and other regulated customer data from being sent to AI models or stored in AI artifacts without appropriate controls.",
+        "Requirements:\n1. Names, account numbers, government identifiers, contact details, financial transaction data and similar personal data must not be placed in prompts, retrieval corpora, fine-tuning data or evaluation sets unless the processing has an approved privacy assessment.\n2. Where personal data is required, it must be minimized and masked or tokenized before leaving the controlled environment. Redaction must run before the model call, not after.\n3. Model outputs that may reproduce personal data must be filtered before display, logging or storage.\n4. Personal data must not be sent to any provider that has not been approved for that data classification and region.",
+        "Retention:\nPrompts, responses and embeddings derived from personal data inherit the retention period and deletion obligations of the source data. Vector stores must support deletion of all embeddings that derive from a deleted record."
+      ],
+      "remediation": "Add a redaction or tokenization step before the model call, remove personal data from prompts and example data, and complete a privacy assessment if personal data is genuinely required. Confirm the provider is approved for the data classification."
+    },
+    {
+      "policy_id": "DEMO-MODEL-004",
+      "title": "Model Approval and Registration",
+      "category": "MODEL_APPROVAL",
+      "version": "1.1",
+      "severity": "HIGH",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy requires every AI model used in a business process to be reviewed, registered and versioned before production use.",
+        "Requirements:\n1. Each model, including hosted foundation models, fine-tuned models, open-weight models and classical machine-learning models, must have an entry in the Model Registry before it serves production traffic.\n2. The registry entry records the model name and exact version, owner, intended use, risk tier, training data provenance, evaluation results and approval date.\n3. Production code must reference an approved, pinned model version. Floating aliases such as latest, and silent provider-side upgrades, are not permitted for higher risk tiers.\n4. Open-weight models downloaded from public hubs require a licence review and a supply-chain scan of the weights and loading code before use.",
+        "Change management:\nChanging the model, its version, its system prompt or its sampling parameters in a higher risk tier requires a new evaluation and an updated registry entry before release."
+      ],
+      "remediation": "Register the model in the Model Registry with its version, owner and risk tier, pin the production code to the approved version, and attach evaluation results. Submit the change for review before switching models."
+    },
+    {
+      "policy_id": "DEMO-INJ-005",
+      "title": "Prompt Injection and Untrusted Input Handling",
+      "category": "PROMPT_INJECTION",
+      "version": "1.0",
+      "severity": "HIGH",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy reduces the risk that untrusted text manipulates a language model into ignoring instructions, leaking data or performing unintended actions.",
+        "Requirements:\n1. User input, web content, uploaded documents, emails and retrieved passages are untrusted. They must be separated from system instructions and clearly delimited in the prompt.\n2. System prompts must not contain secrets, and must not be the only control protecting sensitive data or actions.\n3. Model output must be treated as untrusted. It must be validated against a schema and sanitized before being rendered, executed, used in a query, or passed to another tool.\n4. Applications that let a model call tools must enforce authorization outside the model, so a manipulated model cannot exceed the permissions of the end user.",
+        "Testing:\nSystems in higher risk tiers must be tested with a prompt injection and jailbreak test suite before release and after any change to prompts, tools or retrieval sources."
+      ],
+      "remediation": "Separate untrusted content from instructions, validate and sanitize model output, enforce authorization in application code rather than in the prompt, and add prompt injection tests to the release checklist."
+    },
+    {
+      "policy_id": "DEMO-AUD-006",
+      "title": "AI Audit Logging and Traceability",
+      "category": "AUDITABILITY",
+      "version": "1.3",
+      "severity": "MEDIUM",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy ensures that AI-assisted decisions can be reconstructed, reviewed and audited after the fact.",
+        "Requirements:\n1. Each model call must be logged with a request identifier, timestamp, calling application, user or service identity, model name and version, prompt template version and the outcome.\n2. Where a decision affects a customer or an employee, the inputs, retrieved sources and output must be retained so the decision can be explained and reproduced.\n3. Logs must not contain secrets, and must apply the same redaction rules as the underlying data classification.\n4. Audit logs must be tamper-evident, retained for the period required by the records schedule, and available to internal audit on request.",
+        "Monitoring:\nTeams must monitor error rates, refusal rates, cost and drift for production models, and review anomalies at least monthly."
+      ],
+      "remediation": "Add structured logging around model calls with model version, prompt version and request identifiers, redact sensitive fields, and send the logs to the central audit store with the required retention."
+    },
+    {
+      "policy_id": "DEMO-VDB-007",
+      "title": "Vector Database and Embedding Store Security",
+      "category": "VECTOR_DATABASE_SECURITY",
+      "version": "1.0",
+      "severity": "HIGH",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy secures vector databases and embedding stores, which can hold sensitive content and allow it to be recovered through similarity search.",
+        "Requirements:\n1. Vector stores must authenticate every client, use encryption in transit and at rest, and be reachable only from approved networks. Anonymous or default-credential access is prohibited.\n2. Access must be least-privilege. Applications use dedicated roles limited to the collections or tables they need, and administrative access is separately controlled and logged.\n3. Embeddings and their source text are treated at the highest classification of the data they were derived from, because embeddings can leak information about the original content.\n4. Each stored vector must record its source, embedding model and version so incompatible vectors are not mixed and records can be found and deleted on request.",
+        "Multi-tenancy and retention:\nData from different tenants or classifications must be separated by access control and metadata filters enforced on the server side. Stores must support deletion and retention schedules."
+      ],
+      "remediation": "Enable authentication and network restrictions on the vector database, create least-privilege roles, record the embedding model and source for each vector, and apply the data classification of the source content to the store."
+    },
+    {
+      "policy_id": "DEMO-OVR-008",
+      "title": "Human Oversight of AI-Assisted Decisions",
+      "category": "HUMAN_OVERSIGHT",
+      "version": "1.1",
+      "severity": "HIGH",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy keeps accountable people in control of consequential decisions that are informed or made by AI systems.",
+        "Requirements:\n1. AI output must not be the sole basis for a decision that materially affects a customer, such as credit, account access, pricing, fraud action or complaint resolution. A trained human reviewer must be able to confirm, change or reverse it.\n2. The reviewer must be shown the evidence and the model's confidence, and must be able to see when a result has low confidence or requires manual verification.\n3. Systems must provide a way for affected people to request human review and to report errors.\n4. Autonomous actions that change data, send messages or spend money require an approval step unless the use case has been approved for unattended operation by the AI Governance Office.",
+        "Accountability:\nEvery AI system has a named business owner who is accountable for its outcomes, for periodic review of its performance, and for decommissioning it when it is no longer fit for purpose."
+      ],
+      "remediation": "Insert a human review step before consequential actions, surface confidence and evidence to the reviewer, route low-confidence results to manual verification, and name an accountable owner."
+    },
+    {
+      "policy_id": "DEMO-3P-009",
+      "title": "Third-Party AI Dependencies and Supply Chain",
+      "category": "THIRD_PARTY_DEPENDENCIES",
+      "version": "1.0",
+      "severity": "MEDIUM",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy manages the risk of third-party AI libraries, frameworks, plug-ins, pretrained models and datasets.",
+        "Requirements:\n1. AI and machine-learning packages must come from approved package repositories and be pinned to specific versions in a lock file. Unpinned or unreviewed dependencies must not reach production.\n2. Dependencies are scanned for known vulnerabilities and licence conflicts at build time. Findings above the defined severity must be resolved or formally accepted.\n3. Pretrained models, datasets and plug-ins downloaded from public sources require provenance checks. Model files that execute code on load, such as pickled artifacts, must be loaded only from trusted, verified sources.\n4. Vendors that process company data on behalf of the company must complete the third-party risk assessment and hold an approved contract.",
+        "Inventory:\nTeams maintain a software bill of materials that lists AI libraries, models and datasets, and review it at least quarterly."
+      ],
+      "remediation": "Pin AI dependencies in a lock file, add vulnerability and licence scanning to CI, verify the provenance and format of downloaded models, and complete the vendor risk assessment for any new service."
+    },
+    {
+      "policy_id": "DEMO-AGT-010",
+      "title": "AI Agent and MCP Tool Permissions",
+      "category": "AGENT_MCP_PERMISSIONS",
+      "version": "1.0",
+      "severity": "CRITICAL",
+      "fictional": true,
+      "policy_text": [
+        "Purpose:\nThis fictional demonstration policy governs autonomous AI agents and Model Context Protocol (MCP) servers, which can read data and take actions on behalf of users.",
+        "Requirements:\n1. Agents and MCP servers must follow least privilege. Each tool is granted only the specific scopes and resources the use case needs, using a dedicated identity rather than a shared administrator credential.\n2. Only MCP servers and tools listed in the Approved Tool Register may be connected to production agents. Community or unreviewed servers must not be installed on systems with access to company data.\n3. Tools that write data, delete data, send external messages, run code or move money require explicit human approval or a policy-enforced allow list, and every call is logged with its arguments and result.\n4. Agents must have limits on the number of steps, runtime and spend, and a kill switch that can disable the agent immediately.",
+        "Isolation:\nAgents that execute code or browse untrusted content must run in sandboxes with no access to production secrets, and must treat content they retrieve as untrusted input."
+      ],
+      "remediation": "Reduce the agent's tool scopes to the minimum needed, register and review each MCP server, require approval for write and external-action tools, add step and spend limits, and run code execution in an isolated sandbox."
+    }
+  ]
+}

@@ -16,7 +16,7 @@ def classifier(tmp_path_factory: pytest.TempPathFactory) -> AIUsageClassifier:
 def test_real_openai_import_is_ai_usage(classifier: AIUsageClassifier) -> None:
     result = classifier.predict("from openai import OpenAI")
     assert result["is_ai_usage"] is True
-    assert result["status"] == "REAL_AI_USAGE"
+    assert result["status"] in {"REAL_AI_USAGE", "UNCERTAIN"}  # retained at high or low confidence
 
 
 def test_real_inference_is_ai_usage(classifier: AIUsageClassifier) -> None:
@@ -51,9 +51,9 @@ def test_real_model_framework_calls_are_ai_usage(classifier: AIUsageClassifier, 
         "class UserModel: pass",
     ],
 )
-def test_non_implementation_examples_are_not_confirmed(classifier: AIUsageClassifier, text: str) -> None:
+def test_non_implementation_examples_are_not_high_confidence(classifier: AIUsageClassifier, text: str) -> None:
     result = classifier.predict(text)
-    assert result["is_ai_usage"] is False
+    assert result["confidence_tier"] != "HIGH_CONFIDENCE"
     assert result["status"] in {"NOT_AI_USAGE", "UNCERTAIN"}
 
 
@@ -61,4 +61,4 @@ def test_threshold_is_configurable(classifier: AIUsageClassifier) -> None:
     strict_classifier = AIUsageClassifier(classifier.model_path, threshold=0.99)
     result = strict_classifier.predict("from openai import OpenAI")
     assert result["threshold"] == 0.99
-    assert result["is_ai_usage"] is False or result["real_ai_probability"] >= 0.99
+    assert result["confidence_tier"] != "HIGH_CONFIDENCE" or result["real_ai_probability"] >= 0.99

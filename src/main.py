@@ -21,10 +21,12 @@ def print_summary(profile: RepositoryAIProfile) -> None:
 	print(f"Providers: {', '.join(profile.providers) or 'none'}")
 	print(f"Models: {', '.join(profile.models) or 'none'}")
 	print(f"AI features: {', '.join(profile.ai_features) or 'none'}")
-	print(f"Findings: {len(profile.findings)}")
+	print(f"Findings: {len(profile.findings)} ({profile.high_confidence_count} high confidence, {profile.manual_verification_count} need manual verification)")
 	for finding in profile.findings:
 		location = f"{finding.file_path}:{finding.line_number or '?'}"
-		print(f"- [{finding.category}] {location} | {finding.detected_technology}: {finding.evidence}")
+		score = f"{finding.classifier_confidence:.2f}" if finding.classifier_confidence is not None else "n/a"
+		flag = " (verify manually)" if finding.requires_manual_verification else ""
+		print(f"- [{finding.category}] [{finding.confidence_tier} {score}]{flag} {location} | {finding.detected_technology}: {finding.evidence}")
 
 
 def main() -> int:

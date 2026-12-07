@@ -16,13 +16,14 @@ The current result should be understood as an evidence profile, not a final stat
 - `src/models.py` defines the `AIFinding` and `RepositoryAIProfile` dataclasses used as the structured contract for later governance analysis.
 - `src/service.py` centralizes the clone, scan, and detection workflow so the CLI and web API behave consistently.
 - `src/main.py` provides the command-line interface with readable and JSON output.
-- `src/server.py` provides a local Python HTTP server with `GET /api/health`, `POST /api/configure`, `POST /api/scan`, and `POST /api/scan-index` endpoints.
+- `src/server.py` provides a local Python HTTP server with `GET /api/health`, `POST /api/scan`, and `POST /api/scan-index` endpoints.
 - `src/web/index.html` provides the browser interface for entering any accessible GitHub repository URL and reviewing the scan results.
-- `src/runtime_config.py` stores the OpenAI key, PostgreSQL URL, and embedding model in process memory only.
-- `src/embeddings.py` converts structured findings into OpenAI embeddings.
+- `src/runtime_config.py` reads `DATABASE_URL` from the environment or `.env`; no credentials are accepted from the browser.
+- `src/policy_ingestion.py` validates the fictional policy dataset in `data/governance_policies.json`, chunks it by section, embeds the chunks with the shared local model, and idempotently stores them in `governance_policies` (384-dimension vectors, HNSW cosine index). It does not import any scanner module.
+- `src/embeddings.py` converts structured findings into 384-dimensional local Sentence Transformers (`all-MiniLM-L6-v2`) embeddings, in batches, with the model cached per process.
 - `src/vector_store.py` creates the pgvector table and persists finding metadata plus vectors.
-- `src/ai_classifier.py` loads the local joblib classifier and applies the configurable 0.75 confirmation threshold.
-- `src/train_ai_classifier.py` trains the pandas/scikit-learn TF-IDF + Logistic Regression pipeline.
+- `src/ai_classifier.py` loads the local joblib classifier and assigns confidence tiers (reject below 0.50, low confidence 0.50 to below 0.75, high confidence 0.75+) and caches the loaded model per process.
+- `src/train_ai_classifier.py` trains the pandas/scikit-learn TF-IDF + Logistic Regression pipeline and evaluates it at the 0.50 and 0.75 thresholds, writing `models/ai_usage_classifier_metrics.json`.
 - `data/ai_usage_training.csv` contains 286 balanced positive and negative snippets.
 - `models/ai_usage_classifier.joblib` stores the trained pipeline used by detector validation.
 - `docker-compose.yml` provides an optional local PostgreSQL 16 + pgvector development service.
@@ -38,7 +39,7 @@ The implementation uses Python 3.10+ standard-library modules including `argpars
 5. Added a shared service layer so the CLI and browser frontend use the exact same scanning behavior for any repository URL.
 6. Added readable CLI output, JSON output, API error responses, frontend loading/error states, and detailed evidence rendering.
 7. Added an explicit embedding/indexing boundary: findings are converted to embeddings and inserted into PostgreSQL/pgvector, without implementing policy evaluation yet.
-8. Added a process-local configuration flow for the OpenAI key, PostgreSQL URL, and embedding model. Credentials are accepted through the UI but are not persisted, displayed, or included in scan results.
+8. Originally added a UI configuration flow for an OpenAI key and PostgreSQL URL. Phase 2 replaced it: configuration comes from `DATABASE_URL` in the environment or `.env`, and the UI has no credential inputs.
 9. Validated local fixture scans, ignored-directory behavior, URL normalization, invalid URL handling, frontend delivery, API health checks, configuration validation, and a real scan of the OpenAI quickstart repository. Docker was not installed in the development environment, so the Compose database was not started there.
 10. Added and trained a local ML validation layer. Rule matches are now candidates; only candidates reaching the configured confidence threshold become validated findings, with classifier confidence and trigger-rule metadata preserved.
 
@@ -59,7 +60,7 @@ python src/server.py
 
 Then open `http://127.0.0.1:8000` and submit an accessible GitHub repository URL. URLs containing `?` or `&` should be quoted when entered in a zsh terminal.
 
-To use indexing, install `requirements.txt`, start the included database with `docker compose up -d postgres`, enter the OpenAI API key and PostgreSQL URL in the UI, select **Configure indexing**, and then use **Scan + index findings**. The default local database URL is `postgresql://governance:governance-local-only@127.0.0.1:5432/governance`. The current schema is designed for `text-embedding-3-small` and its 1536-dimensional vectors.
+To use indexing, install `requirements.txt`, start the included database with `docker compose up -d postgres` (host port 5433), put `DATABASE_URL=postgresql://governance:governance-local-only@127.0.0.1:5433/governance` in a git-ignored `.env`, and use **Scan + index findings**. The local `all-MiniLM-L6-v2` model downloads on first use. The schema uses 384-dimensional vectors and upgrades an older 1536-dimension table without deleting data.
 
 The indexing flow is:
 
@@ -67,14 +68,14 @@ The indexing flow is:
 Repository URL
 	-> local Git clone and AI evidence scan
 	-> structured finding text
-	-> OpenAI embeddings API
+	-> local Sentence Transformers embeddings (all-MiniLM-L6-v2, 384-dim, batched)
 	-> PostgreSQL + pgvector
 	-> future policy retrieval layer
 ```
 
-The scanner does not yet perform semantic policy retrieval, compliance classification, or PASS/WARNING/FAIL decisions.
+Policies are ingested separately, ahead of any scan, with `python src/policy_ingestion.py` (see the README). The scanner does not yet match findings to policies, perform retrieval-augmented generation, or make compliance decisions (PASS/WARNING/FAIL).
 
-The ML layer can be retrained with `python src/train_ai_classifier.py`. Its current test run reached 0.97 accuracy, 0.97 precision, 0.97 recall, and 0.97 F1 on the held-out split. These metrics describe the included training examples and should not be treated as production accuracy without a larger labeled repository corpus.
+The ML layer can be retrained with `python src/train_ai_classifier.py`. After deduplicating the training data, the held-out split gives 0.982 accuracy, 1.000 precision, 0.963 recall, and 0.981 F1 at the 0.50 threshold, and 0.589 accuracy, 1.000 precision, 0.148 recall, and 0.258 F1 at the 0.75 high-confidence threshold (most true positives score in the 0.50 to 0.75 manual-verification band). These metrics describe the included training examples and should not be treated as production accuracy without a larger labeled repository corpus.
 
 ## Next Steps
 
@@ -82,7 +83,7 @@ The main limitation is detection confidence. The current rule-based scanner can 
 
 The next version should separate **evidence detection** from **AI usage confirmation**. Useful improvements include:
 
-- Add confidence scores and evidence weighting instead of treating every match equally.
+- Evidence weighting across findings (per-finding confidence scores and tiers are implemented; probability calibration is not).
 - Inspect imports, call sites, dependency manifests, environment variables, and data flow together to determine whether a detected provider or model is actually reachable.
 - Distinguish production code from tests, examples, comments, documentation, and generated files.
 - Add repository-level correlation so multiple weak signals can support a conclusion while isolated weak signals remain warnings.

@@ -21,9 +21,9 @@ def scan_repository_url(repository_url: str) -> RepositoryAIProfile:
 
 
 def scan_and_index_repository(repository_url: str) -> tuple[RepositoryAIProfile, int]:
-    """Scan a repository, embed its findings, and persist them in pgvector."""
+    """Scan a repository, embed its findings locally, and persist them in pgvector."""
     profile = scan_repository_url(repository_url)
     config = get_config()
-    embeddings = embed_findings(profile.findings, config)
+    embeddings = embed_findings(profile.findings, config)  # one batched local call set
     indexed_count = index_profile(profile, embeddings, config)
     return profile, indexed_count

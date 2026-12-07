@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import re
 from typing import Pattern
 
-from ai_classifier import AIUsageClassifier, DEFAULT_MODEL_PATH
+from ai_classifier import AIUsageClassifier, DEFAULT_MODEL_PATH, get_classifier
 from models import AIFinding, RepositoryAIProfile
 from scanner import RepositoryFile
 
@@ -57,12 +57,15 @@ def detect_ai_usage(
 ) -> RepositoryAIProfile:
     """Find rule candidates and validate only those candidates with the classifier.
 
+    Candidates scoring below 0.50 are rejected; 0.50 to below 0.75 are kept as
+    low-confidence findings needing manual verification; 0.75+ are high confidence.
+
     The classifier is intentionally not run on every repository line. Before a
     model is trained, the rule-only behavior remains available so the scanner
     can still produce candidate evidence and guide the training workflow.
     """
     if classifier is None and DEFAULT_MODEL_PATH.exists():
-        classifier = AIUsageClassifier(DEFAULT_MODEL_PATH)
+        classifier = get_classifier(DEFAULT_MODEL_PATH)  # cached: model is loaded once per process
 
     findings: list[AIFinding] = []
     providers: set[str] = set()
@@ -90,6 +93,10 @@ def detect_ai_usage(
                         trigger_rule=detection_rule.explanation,
                         classifier_confidence=(classifier_result["confidence"] if classifier_result else None),
                         classifier_status=(classifier_result["status"] if classifier_result else "UNVALIDATED"),
+                        confidence_tier=(classifier_result["confidence_tier"] if classifier_result else "UNVALIDATED"),
+                        requires_manual_verification=(
+                            classifier_result["requires_manual_verification"] if classifier_result else False
+                        ),
                     )
                 )
                 if detection_rule.category == "MODEL_PROVIDER":

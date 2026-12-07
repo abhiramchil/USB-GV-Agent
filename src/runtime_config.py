@@ -1,32 +1,30 @@
-"""Process-local configuration for optional embedding and vector indexing."""
+"""Environment-based configuration for local embeddings and vector indexing.
 
-from dataclasses import dataclass
-import threading
+Settings come from the process environment, with ``.env`` in the project root
+loaded as a fallback. Secrets are never accepted from the browser, logged, or
+returned by the API.
+"""
+
+from dataclasses import dataclass, field
+import os
+from pathlib import Path
+
+from dotenv import load_dotenv
+
+ROOT = Path(__file__).resolve().parent.parent
+EMBEDDING_MODEL_NAME = "all-MiniLM-L6-v2"
+EMBEDDING_DIMENSIONS = 384
 
 
-@dataclass
+@dataclass(frozen=True)
 class RuntimeConfig:
-    openai_api_key: str = ""
-    database_url: str = ""
-    embedding_model: str = "text-embedding-3-small"
-
-
-_config = RuntimeConfig()
-_lock = threading.Lock()
-
-
-def configure(openai_api_key: str, database_url: str, embedding_model: str) -> None:
-    """Replace runtime credentials without persisting them to disk."""
-    with _lock:
-        _config.openai_api_key = openai_api_key.strip()
-        _config.database_url = database_url.strip()
-        _config.embedding_model = embedding_model.strip() or "text-embedding-3-small"
+    # repr=False keeps the connection string (which embeds a password) out of logs and tracebacks.
+    database_url: str = field(default="", repr=False)
+    embedding_model: str = EMBEDDING_MODEL_NAME
+    embedding_dimensions: int = EMBEDDING_DIMENSIONS
 
 
 def get_config() -> RuntimeConfig:
-    with _lock:
-        return RuntimeConfig(
-            openai_api_key=_config.openai_api_key,
-            database_url=_config.database_url,
-            embedding_model=_config.embedding_model,
-        )
+    """Read configuration fresh each call; existing environment variables win over .env."""
+    load_dotenv(ROOT / ".env", override=False)
+    return RuntimeConfig(database_url=os.environ.get("DATABASE_URL", "").strip())
